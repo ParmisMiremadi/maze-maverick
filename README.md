@@ -1,3 +1,127 @@
 # maze-maverick
 #create a new map
 D:\Vscode\tests\Project1\createANewMap1.cpp
+//Easy
+#include <iostream>
+ #include <conio.h>
+ #include <stdio.h>
+ #include <windows.h>
+ #include <string.h>
+
+using namespace std;
+
+
+int main ()
+{
+    int x, y;
+    cout << "Enter number of lines:";
+    cin >> x;
+    cout << "Enter number of columns:";
+    cin >> y;
+    int p=x+y-2;
+    int al=-3, au=3, bl=2, bu=5;
+    int j=0, i=0, sum=0;
+    int table[x][y];
+    //table تعیین مسیر و پر کردن آرایه 
+    for (i=0; i<x; i++){
+        table[i][j]=rand()%6-3;
+        while (table[i][j]==0){
+            table[i][j]=rand()%6-3;
+        }
+        sum+=table[i][j];
+    }
+    i=x-1;
+    for (j=1;j<y-1;j++){
+        table[i][j]=rand()%6-3;
+        while (table[i][j]==0){
+            table[i][j]=rand()%6-3;
+        }
+        sum+=table[i][j];
+    }
+    // cout << sum <<endl;
+    //مشخص کردن m
+    table[x-1][y-1]=sum;
+    //تعیین بلوک های صفر
+    int numberOfBlocks=rand()%(bu-bl)+bl;
+    int X1[numberOfBlocks], Y1[numberOfBlocks];
+    for (int o=0; o<numberOfBlocks; o++){
+        X1[o]=rand()%(x-2);
+        Y1[o]=rand()%(y-2)+1;
+        
+    }
+    for (int o=0; o<numberOfBlocks; o++){
+        for (int z=numberOfBlocks-1;z>=0;z--){
+            while (X1[o]==X1[z-o] && Y1[o]==Y1[z-o]){
+                X1[o]=rand()%(x-2);
+                Y1[o]=rand()%(y-2)+1;
+            }
+        }
+        table[X1[o]][Y1[o]]=0;
+    }
+    //تعیین بقیه خانه های جدول
+    for (i=0; i<x-1; i++){
+        for (j=0; j<y; j++){
+            for (int o=0; o<numberOfBlocks; o++){
+                if (i==X1[o] && j==Y1[o]){
+                    break;
+                }
+                else {
+                    table[i][j]=rand()%(au-al)+al;
+                    while (table[i][j]==0){
+                        table[i][j]=rand()%6-3;
+                    }
+
+                }
+            }
+        }
+    }
+
+    //رسم جدول
+
+        char upperLeftCorner=218, horizontalLine=196, upperRightCorner=191, verticalLine=179, middle=197, lowerRightCorner=217, middleLeftCorner=195, middleRightCorner=180, lowerLeftCorner=192, upper=194, lower=193;
+    //خط اول جدول
+    cout << upperLeftCorner;
+    for (int it=0; it<y-1; it++){
+        for (int i=0; i<5; i++)
+            cout << horizontalLine;
+        cout << upper;
+    }
+    for (int it=0; it<5; it++)
+        cout << horizontalLine;
+    cout << upperRightCorner << endl;
+    //n خط وسط جدول
+    
+    for (int i=0; i<x; i++){
+        cout << verticalLine;
+        for (int j=0; j<y; j++){
+            if (table[i][j] >0)
+                cout << "  " << table[i][j] << "  " << verticalLine;
+            else {cout << " " << table[i][j] << "  " << verticalLine;}
+        }
+        cout << endl;
+        if (i!=x-1){
+            cout << middleLeftCorner;
+            for (int j=0; j<y-1; j++){
+             for (int it=0; it<5; it++)
+                    cout << horizontalLine;
+                cout << middle;
+            }
+            for (int it=0; it<5; it++)
+                cout << horizontalLine;
+            cout << middleRightCorner << endl;
+        }
+    }
+    //خط آخر جدول
+    cout <<lowerLeftCorner;
+    for (int i=0; i<y-1; i++){
+        for (int it=0; it<5; it++)
+            cout << horizontalLine;
+        cout << lower;       
+    }
+    for (int it=0; it<5; it++)
+        cout << horizontalLine;
+    cout<<lowerRightCorner;
+
+
+}
+
