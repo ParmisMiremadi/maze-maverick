@@ -1,5 +1,4 @@
 # maze-maverick
-#create a new map
 //Easy
 #include <iostream>
 #include <conio.h>
@@ -123,5 +122,4 @@ int main ()
 
 
 }
-
 
