@@ -48,7 +48,6 @@ int main ()
         Y1[o]=rand()%(y-2)+1;
         
     }
-    cout << "debug1" << endl;
     for (int o=0; o<numberOfBlocks/2; o++){
         for (int z=numberOfBlocks-1;z>=numberOfBlocks-z;z--){
             while (X1[o]==X1[z] && Y1[o]==Y1[z]){
@@ -58,7 +57,7 @@ int main ()
         }
         table[X1[o]][Y1[o]]=0;
     }
-    cout << "debug2" << endl;    //تعیین بقیه خانه های جدول
+     //تعیین بقیه خانه های جدول
     for (i=0; i<x-1; i++){
         for (j=0; j<y; j++){
             for (int o=0; o<numberOfBlocks; o++){
@@ -124,4 +123,5 @@ int main ()
 
 
 }
+
 
