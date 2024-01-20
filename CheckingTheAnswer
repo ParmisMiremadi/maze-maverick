@@ -1,0 +1,31 @@
+//بررسی جواب بازی
+#include <iostream>
+using namespace std;
+int main() 
+{
+  //c قبلا تعریف شده
+  int size=sizeof(c)/sizeof(c[0]);
+  //p طول 
+  if ((size-1)!=p)
+  {
+    cout<<"You lose"<<endl;
+  }
+  else 
+  {
+    int lastnum=c[size-1];
+    int sum=0;
+    for (int i=0;i<size-1;i++)
+    {
+      sum=sum+c[i];
+    }
+    if(sum!=lastnum)
+    {
+      cout<<"You lose"<<endl;
+    }
+    else
+    {
+      cout<<"You have won"<<endl;
+    }
+  }
+return 0;
+}
