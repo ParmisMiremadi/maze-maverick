@@ -1,0 +1,33 @@
+//انتخاب نقشه مد نظر در فایل نقشه
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+using namespace std;
+int main() 
+{
+  ifstream file("maps.txt");
+  vector<string> maps;
+  string map;
+  while (getline(file,map))
+  {
+    maps.push_back(map);
+  }
+  cout<<"Maps list:"<<endl;
+  for (int i=0;i<maps.size();i++)
+  {
+    cout<<(i+1)<<". "<<maps[i]<<endl;
+  }
+  int choice;
+  cout<<"Please enter the desired number: ";
+  cin>>choice;
+  if (choice>0 && choice<maps.size())
+  {
+    cout<<"You choice "<<maps[choice-1]<<endl;
+  }
+  else 
+  {
+    cout<<"The number entered is not valid"<<endl;
+  }     
+return 0;
+}
