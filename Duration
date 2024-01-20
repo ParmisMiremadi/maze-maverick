@@ -1,0 +1,19 @@
+//مدت زمان بازی
+#include <iostream>
+#include <fstream>
+#include <ctime>
+using namespace std;
+int main() 
+{
+  clock_t start=clock();
+  //code
+  clock_t end=clock(); 
+  double duration=(double)(end-start)/CLOCKS_PER_SEC; 
+  ofstream outputFile("history.txt"); 
+  if (outputFile.is_open())
+  {
+    outputFile<<"Duration: "<<duration<<" seconds"<<endl;
+    outputFile.close();
+  }
+return 0;
+}
