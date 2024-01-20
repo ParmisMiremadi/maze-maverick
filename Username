@@ -1,0 +1,16 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+int main()
+{
+  string name;
+  cout<<"Please enter your username: ";
+  getline(cin,name);
+  ofstream outputFile("history.txt");
+  if (outputFile.is_open()) 
+  {
+    outputFile<<"User name: "<<name<<endl;
+    outputFile.close();
+  }
+return 0;
+}
