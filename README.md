@@ -1,13 +1,12 @@
 # maze-maverick
 #create a new map
-D:\Vscode\tests\Project1\createANewMap1.cpp
 //Easy
 #include <iostream>
- #include <conio.h>
- #include <stdio.h>
- #include <windows.h>
- #include <string.h>
-
+#include <conio.h>
+#include <stdio.h>
+#include <windows.h>
+#include <string.h>
+#include <cmath>
 using namespace std;
 
 
@@ -49,16 +48,17 @@ int main ()
         Y1[o]=rand()%(y-2)+1;
         
     }
-    for (int o=0; o<numberOfBlocks; o++){
-        for (int z=numberOfBlocks-1;z>=0;z--){
-            while (X1[o]==X1[z-o] && Y1[o]==Y1[z-o]){
+    cout << "debug1" << endl;
+    for (int o=0; o<numberOfBlocks/2; o++){
+        for (int z=numberOfBlocks-1;z>=numberOfBlocks-z;z--){
+            while (X1[o]==X1[z] && Y1[o]==Y1[z]){
                 X1[o]=rand()%(x-2);
                 Y1[o]=rand()%(y-2)+1;
             }
         }
         table[X1[o]][Y1[o]]=0;
     }
-    //تعیین بقیه خانه های جدول
+    cout << "debug2" << endl;    //تعیین بقیه خانه های جدول
     for (i=0; i<x-1; i++){
         for (j=0; j<y; j++){
             for (int o=0; o<numberOfBlocks; o++){
@@ -94,7 +94,7 @@ int main ()
     for (int i=0; i<x; i++){
         cout << verticalLine;
         for (int j=0; j<y; j++){
-            if (table[i][j] >0)
+            if (table[i][j] >=0)
                 cout << "  " << table[i][j] << "  " << verticalLine;
             else {cout << " " << table[i][j] << "  " << verticalLine;}
         }
