@@ -11,7 +11,11 @@ int main ()
     cout << "Enter number of lines:";
     cin >> x;
     cout << "Enter number of columns:";
-    cin >> y;
+    cin >> y; 
+    cout << "Enetr the name of the map: ";   
+    string Name;
+    cin >> Name;
+
     int p=x+y-2;
     int al=-3, au=3, bl=2, bu=5;
     int j=0, i=0, sum=0;
@@ -76,6 +80,9 @@ for (i=0; i<x; i++){
             }
         }
     }
+    //اسم نقشه
+
+
 
     //رسم جدول
 
@@ -129,9 +136,8 @@ for (i=0; i<x; i++){
     ofstream fout;
     fout.open("maps.txt");
     //name of the map:
-    string Name;
-    getline(cin, Name);
-    fout << Name << endl << p;
+    fout << Name << endl;
+    fout << x << y << endl;
     
     for (int i=0; i<x; i++){
         for (int j=0; j<y; j++){
