@@ -1,5 +1,3 @@
-# maze-maverick
-//Easy
 #include <iostream>
 #include <conio.h>
 #include <stdio.h>
@@ -7,8 +5,6 @@
 #include <string.h>
 #include <cmath>
 using namespace std;
-
-
 int main ()
 {
     int x, y;
@@ -19,22 +15,28 @@ int main ()
     int p=x+y-2;
     int al=-3, au=3, bl=2, bu=5;
     int j=0, i=0, sum=0;
+    // cout << sum <<endl;
+    //مشخص کردن m
     int table[x][y];
-    //table تعیین مسیر و پر کردن آرایه 
-    for (i=0; i<x; i++){
+for (i=0; i<x; i++){
         table[i][j]=rand()%6-3;
         while (table[i][j]==0){
             table[i][j]=rand()%6-3;
         }
         sum+=table[i][j];
+
     }
+    // for (i=0; i<x; i++){
+    //     cout << table[i][j] << endl;
+    // }
     i=x-1;
-    for (j=1;j<y-1;j++){
+    for (j=1; j<y-1; j++){
         table[i][j]=rand()%6-3;
         while (table[i][j]==0){
             table[i][j]=rand()%6-3;
         }
         sum+=table[i][j];
+
     }
     // cout << sum <<endl;
     //مشخص کردن m
@@ -47,9 +49,9 @@ int main ()
         Y1[o]=rand()%(y-2)+1;
         
     }
-    for (int o=0; o<numberOfBlocks/2; o++){
-        for (int z=numberOfBlocks-1;z>=numberOfBlocks-z;z--){
-            while (X1[o]==X1[z] && Y1[o]==Y1[z]){
+    for (int o=0; o<numberOfBlocks; o++){
+        for (int z=numberOfBlocks-1; z>=numberOfBlocks-1-o; z--){
+            if (X1[o]==X1[z] && Y1[o]==Y1[z]){
                 X1[o]=rand()%(x-2);
                 Y1[o]=rand()%(y-2)+1;
             }
@@ -58,9 +60,10 @@ int main ()
     }
      //تعیین بقیه خانه های جدول
     for (i=0; i<x-1; i++){
-        for (j=0; j<y; j++){
+        for (j=1; j<y; j++){
             for (int o=0; o<numberOfBlocks; o++){
                 if (i==X1[o] && j==Y1[o]){
+                    table[i][j]=0;
                     break;
                 }
                 else {
@@ -68,7 +71,7 @@ int main ()
                     while (table[i][j]==0){
                         table[i][j]=rand()%6-3;
                     }
-
+                    break;
                 }
             }
         }
@@ -121,5 +124,5 @@ int main ()
     cout<<lowerRightCorner;
 
 
-}
 
+}
