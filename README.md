@@ -138,5 +138,6 @@ for (i=0; i<x; i++){
             fout << table[i][j] << "\t";
         }
     }
+    fout << endl;
 
 }
