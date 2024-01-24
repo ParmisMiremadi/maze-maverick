@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <windows.h>
 #include <string.h>
-#include <cmath>
+#include <fstream>
 using namespace std;
 int main ()
 {
@@ -123,6 +123,20 @@ for (i=0; i<x; i++){
         cout << horizontalLine;
     cout<<lowerRightCorner;
 
+    
+    //saving table in file "maps.txt"
 
+    ofstream fout;
+    fout.open("maps.txt");
+    //name of the map:
+    string Name;
+    getline(cin, Name);
+    fout << Name << endl << p;
+    
+    for (int i=0; i<x; i++){
+        for (int j=0; j<y; j++){
+            fout << table[i][j] << "\t";
+        }
+    }
 
 }
