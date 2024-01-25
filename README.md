@@ -4,6 +4,7 @@
 #include <vector>
 #include <windows.h>
 #include <stdio.h>
+#include <ctime>
 using namespace std;
 typedef enum
 {
@@ -35,10 +36,11 @@ int main ()
     cout << "Enter one of the following options:" << endl;
     cout << "1. Choose from existing maps" << endl << "2. Import a custum map" << endl;
     int cho;
+    int**tab;
     
     ifstream file("maps.txt");
     vector<string> maps;
-    string map; int choice; string filename;string line;
+    string map; unsigned choice; string filename;string line;
     int element;
     vector<int> vec;
     int x1, y1;
@@ -53,56 +55,75 @@ int main ()
             cout << z << ". " << map << endl;
             maps.push_back(map);
             file >> x1 >> y1;
-            int tab[x1][y1];
+            tab=new int*[x1];
 
             for (int i=0; i<x1; i ++ ){
-                for (int j=0; j<y1; j++){
+                tab[i]=new int [y1];
+                for (int j=0; j<y1; j++)
                     file >> tab[i][j];
-                }
             }
             z++;
         }
-        int tab[x1][y1];
-        
+
         
         cout << "Please enter the number of your desired map: ";
-        cin>> choice;
-        if (choice>0 && choice<maps.size())
+        cin >> choice;
+        if (choice>0 && choice<=maps.size())
         {
-            cout << maps[choice-1] << ": " <<  endl;
+            cout << maps[choice-1] << ": " << endl;
+            ofstream writeNameInFile("history.txt", ios::app);
+            if (writeNameInFile.is_open()){
+                writeNameInFile << "Map's name: " << maps[choice-1] << endl;
+                writeNameInFile.close();
+            }
         }
         else 
         {
-            cout<<"The number entered is not valid"<<endl;
+            cout << "The entered number is not valid" << endl;
         }
-        
-        // int b=0;
-        // for (int i=0; i<x1; i++){
-        //     for (int j=0; j<y1; j++){
-        //         tab[i][j]=vec[b];
-        //         b++;
-        //     }
-        // }
+        while (file >> map){
+            file >> x1 >> y1;
+            if (map == maps[choice - 1])
+            {
+                tab = new int *[x1];
+
+                for (int i = 0; i < x1; i++)
+                {
+                    tab[i] = new int[y1];
+                    for (int j = 0; j < y1; j++)
+                        file >> tab[i][j];
+                }
+            }
+            else {
+            int temp[x1][y1];
+            for (int i=0; i<x1; i ++ ){
+                for (int j=0; j<y1; j++){
+                    file >> temp[i][j];
+                }
+            }
+            }
+            z++;
+        }
         break;
         }
 
         case 2:{
-        cout<<"Enter the name of the file: ";
-        cin>>filename;
+        cout << "Enter the name of the file: ";
+        cin >> filename;
         if (file1.is_open()) 
         {
             //فرض بر اینکه در فایل مورد نظر،اول اسم نقشه، بعد تعداد سطرها 
             // بعد تعداد ستون ها و بعد به ترتیباعضای آرایه ذخیره شده اند
-            while (getline(file1, line))
+            while (file1 >> line)
             {
-            cout<<line << ": " <<endl;//the name of the map
-            }
+            cout << line << ": " << endl;//the name of the map
             file1 >> x1 >> y1;//getting the size of the table from the file.
-            while (file>>element)//getting the elements of the array(table) 
-            {
-                vec.push_back(element);
+                while (file>>element)//getting the elements of the array(table) 
+                {
+                    vec.push_back(element);
+                }
             }
-            int tab[x1][y1];
+            
             int b=0;
             for (int i=0; i<x1; i++){//making the 2d array, tab
                 for (int j=0; j<y1; j++){
@@ -125,10 +146,19 @@ int main ()
         }
     }
     } while (cho!=1 && cho!=2);
+    //********************************************************************************************//
+    //********************************************************************************************//
 
     //Getting username from the user
-    int tab[x1][y1];
-
+    string name;
+    cout<<"Please enter your username: ";
+    cin >> name;
+    ofstream outputFile("history.txt", ios::app);
+    if (outputFile.is_open()) 
+    {
+      outputFile<<"User name: "<<name<<endl;
+      outputFile.close();
+    }
     //رسم جدول
     int i=0, j=0;
     char upperLeftCorner=218, horizontalLine=196, upperRightCorner=191, verticalLine=179, middle=197, lowerRightCorner=217, middleLeftCorner=195, middleRightCorner=180, lowerLeftCorner=192, upper=194, lower=193;
@@ -176,7 +206,10 @@ int main ()
     cout<<lowerRightCorner;
 
     //************************************************************************************************************//
+    //زمان بازی 
+    clock_t start=clock();
     //playing 
+    vector<int> answer;
     bool finish=false;
     char move;
     int M=0, i1=0, j1=0;
@@ -525,5 +558,29 @@ int main ()
             }
         }
     } while (!finish);
+    //Duration
+    clock_t end=clock(); 
+    double duration=(double)(end-start)/CLOCKS_PER_SEC; 
+    ofstream outputFile1("history.txt", ios::app);
+    if (outputFile1.is_open())
+    { 
+      outputFile1<<"Duration: "<<duration<<" seconds"<<endl;
+      outputFile1.close();
+    }
+    //بررسی جواب
+
+    //تاریخ و ذخیره در فایل
+    time_t now=time(0);
+    tm *ltm=localtime(&now);
+    int year=1900+ltm->tm_year;
+    int month=1+ltm->tm_mon;
+    int day=ltm->tm_mday;
+    ofstream outputFile2("history.txt", ios::app); 
+    if (outputFile2.is_open()) 
+    {
+      outputFile2 << "Date: " << year << "/" << month << "/" << day << endl;
+      outputFile2.close();
+    }
+
     
 }
