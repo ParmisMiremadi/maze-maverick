@@ -1,2 +1,529 @@
-# maze-maverick
-Final project. first term. Mahshid and Parmis.
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+#include <windows.h>
+#include <stdio.h>
+using namespace std;
+typedef enum
+{
+    BLACK = 0, BLUE = 1, GREEN = 2,
+    AQUA = 3, RED = 4, PURPLE = 5,
+    YELLOW = 6, WHITE = 7, GRAY = 8,
+    LIGHT_BLUE = 9, LIGHT_GREEN = 10,
+    LIGHT_AQUA = 11, LIGHT_RED = 12,
+    LIGHT_PURPLE = 13, LIGHT_YELLOW = 14,
+    LIGHT_WHITE = 15
+} ConsoleColors;
+typedef HANDLE Handle;
+typedef CONSOLE_SCREEN_BUFFER_INFO BufferInfo;
+typedef WORD Word;
+short setTextColor(const ConsoleColors foreground)
+{
+    Handle consoleHandle = GetStdHandle(STD_OUTPUT_HANDLE);
+    BufferInfo bufferInfo;
+    if(!GetConsoleScreenBufferInfo(consoleHandle, &bufferInfo))
+        return 0;
+    Word color = (bufferInfo.wAttributes & 0xF0) + (foreground & 0x0F);
+    SetConsoleTextAttribute(consoleHandle, color);
+    return 1;
+}
+
+int main ()
+{
+    //Menu
+    cout << "Enter one of the following options:" << endl;
+    cout << "1. Choose from existing maps" << endl << "2. Import a custum map" << endl;
+    int cho;
+    
+    ifstream file("maps.txt");
+    vector<string> maps;
+    string map; int choice; string filename;string line;
+    int element;
+    vector<int> vec;
+    int x1, y1;
+    ifstream file1(filename);
+    do{
+        cin >> cho;
+        switch (cho){
+        case 1:{//انتخاب نقشه مد نظر در فایل نقشه
+        int z=1;
+        cout << "Maps list:" << endl;
+        while (file >> map){
+            cout << z << ". " << map << endl;
+            maps.push_back(map);
+            file >> x1 >> y1;
+            int tab[x1][y1];
+
+            for (int i=0; i<x1; i ++ ){
+                for (int j=0; j<y1; j++){
+                    file >> tab[i][j];
+                }
+            }
+            z++;
+        }
+        int tab[x1][y1];
+        
+        
+        cout << "Please enter the number of your desired map: ";
+        cin>> choice;
+        if (choice>0 && choice<maps.size())
+        {
+            cout << maps[choice-1] << ": " <<  endl;
+        }
+        else 
+        {
+            cout<<"The number entered is not valid"<<endl;
+        }
+        
+        // int b=0;
+        // for (int i=0; i<x1; i++){
+        //     for (int j=0; j<y1; j++){
+        //         tab[i][j]=vec[b];
+        //         b++;
+        //     }
+        // }
+        break;
+        }
+
+        case 2:{
+        cout<<"Enter the name of the file: ";
+        cin>>filename;
+        if (file1.is_open()) 
+        {
+            //فرض بر اینکه در فایل مورد نظر،اول اسم نقشه، بعد تعداد سطرها 
+            // بعد تعداد ستون ها و بعد به ترتیباعضای آرایه ذخیره شده اند
+            while (getline(file1, line))
+            {
+            cout<<line << ": " <<endl;//the name of the map
+            }
+            file1 >> x1 >> y1;//getting the size of the table from the file.
+            while (file>>element)//getting the elements of the array(table) 
+            {
+                vec.push_back(element);
+            }
+            int tab[x1][y1];
+            int b=0;
+            for (int i=0; i<x1; i++){//making the 2d array, tab
+                for (int j=0; j<y1; j++){
+                    tab[i][j]=vec[b];
+                    b++;
+                }
+            }
+                file1.close();
+            } 
+            else 
+            {
+                cout<<"Unable to open file"<<endl;
+            }
+            break;
+        }
+
+        default:{
+        cout << "No such option! Please enter either 1 or 2.";
+        break;
+        }
+    }
+    } while (cho!=1 && cho!=2);
+
+    //Getting username from the user
+    int tab[x1][y1];
+
+    //رسم جدول
+    int i=0, j=0;
+    char upperLeftCorner=218, horizontalLine=196, upperRightCorner=191, verticalLine=179, middle=197, lowerRightCorner=217, middleLeftCorner=195, middleRightCorner=180, lowerLeftCorner=192, upper=194, lower=193;
+    //خط اول جدول
+    cout << upperLeftCorner;
+    for (int it=0; it<y1-1; it++){
+        for (int ix=0; ix<5; ix++)
+            cout << horizontalLine;
+        cout << upper;
+    }
+    for (int it=0; it<5; it++)
+        cout << horizontalLine;
+    cout << upperRightCorner << endl;
+    //n خط وسط جدول
+    
+    for (int i=0; i<x1; i++){
+        cout << verticalLine;
+        for (int j=0; j<y1; j++){
+            if (tab[i][j] >=0)
+                cout << "  " << tab[i][j] << "  " << verticalLine;
+            else {cout << " " << tab[i][j] << "  " << verticalLine;}
+        }
+        cout << endl;
+        if (i!=x1-1){
+            cout << middleLeftCorner;
+            for (int j=0; j<y1-1; j++){
+             for (int it=0; it<5; it++)
+                    cout << horizontalLine;
+                cout << middle;
+            }
+            for (int it=0; it<5; it++)
+                cout << horizontalLine;
+            cout << middleRightCorner << endl;
+        }
+    }
+    //خط آخر جدول
+    cout <<lowerLeftCorner;
+    for (int ix=0; ix<y1-1; ix++){
+        for (int it=0; it<5; it++)
+            cout << horizontalLine;
+        cout << lower;       
+    }
+    for (int it=0; it<5; it++)
+        cout << horizontalLine;
+    cout<<lowerRightCorner;
+
+    //************************************************************************************************************//
+    //playing 
+    bool finish=false;
+    char move;
+    int M=0, i1=0, j1=0;
+
+    do {
+        cin >> move;
+        switch (move)
+        {
+        case 'r':
+        {
+            if (tab[i1][j1 + 1] != 0)
+            {
+                if (j1 != y1 - 1)
+                {
+                    j1++;
+                    system("cls");
+                    // Updated map
+                    int i = 0, j = 0;
+                    char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
+                    // خط اول جدول
+                    cout << upperLeftCorner;
+                    for (int it = 0; it < y1 - 1; it++)
+                    {
+                        for (int ix = 0; ix < 5; ix++)
+                            cout << horizontalLine;
+                        cout << upper;
+                    }
+                    for (int it = 0; it < 5; it++)
+                        cout << horizontalLine;
+                    cout << upperRightCorner << endl;
+                    // n خط وسط جدول
+
+                    for (int i = 0; i < x1; i++)
+                    {
+                        cout << verticalLine;
+                        for (int j = 0; j < y1; j++)
+                        {
+                            if (tab[i][j] >= 0)
+                            {
+                                if (i == i1 && j == j1)
+                                {
+                                    setTextColor(LIGHT_GREEN);
+                                }
+                                cout << "  " << tab[i][j] << "  ";
+                                setTextColor(LIGHT_WHITE);
+                                cout << verticalLine;
+                            }
+                            else
+                            {
+                                if (i == i1 && j == j1)
+                                {
+                                    setTextColor(LIGHT_GREEN);
+                                }
+                                cout << " " << tab[i][j] << "  ";
+                                setTextColor(LIGHT_WHITE);
+                                cout << verticalLine;
+                            }
+                        }
+                        cout << endl;
+                        if (i != x1 - 1)
+                        {
+                            cout << middleLeftCorner;
+                            for (int j = 0; j < y1 - 1; j++)
+                            {
+                                for (int it = 0; it < 5; it++)
+                                    cout << horizontalLine;
+                                cout << middle;
+                            }
+                            for (int it = 0; it < 5; it++)
+                                cout << horizontalLine;
+                            cout << middleRightCorner << endl;
+                        }
+                    }
+                    // خط آخر جدول
+                    cout << lowerLeftCorner;
+                    for (int ix = 0; ix < y1 - 1; ix++)
+                    {
+                        for (int it = 0; it < 5; it++)
+                            cout << horizontalLine;
+                        cout << lower;
+                    }
+                    for (int it = 0; it < 5; it++)
+                        cout << horizontalLine;
+                    cout << lowerRightCorner;
+
+                    //*******//
+                    if (j1 == y1 - 1 && i1 == x1 - 1)
+                        finish = true;
+                }
+            }
+            break;
+        }
+        case 'l':
+        {
+            if (j1 != 0)
+            {
+                if (tab[i1][j1] != 0)
+                {
+                    j1--;
+                    system("cls");
+                    // Updated map
+                    int i = 0, j = 0;
+                    char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
+                    // خط اول جدول
+                    cout << upperLeftCorner;
+                    for (int it = 0; it < y1 - 1; it++)
+                    {
+                        for (int ix = 0; ix < 5; ix++)
+                            cout << horizontalLine;
+                        cout << upper;
+                    }
+                    for (int it = 0; it < 5; it++)
+                        cout << horizontalLine;
+                    cout << upperRightCorner << endl;
+                    // n خط وسط جدول
+
+                    for (int i = 0; i < x1; i++)
+                    {
+                        cout << verticalLine;
+                        for (int j = 0; j < y1; j++)
+                        {
+                            if (tab[i][j] >= 0)
+                            {
+                                if (i == i1 && j == j1)
+                                {
+                                    setTextColor(LIGHT_GREEN);
+                                }
+                                cout << "  " << tab[i][j] << "  ";
+                                setTextColor(LIGHT_WHITE);
+                                cout << verticalLine;
+                            }
+                            else
+                            {
+                                if (i == i1 && j == j1)
+                                {
+                                    setTextColor(LIGHT_GREEN);
+                                }
+                                cout << " " << tab[i][j] << "  ";
+                                setTextColor(LIGHT_WHITE);
+                                cout << verticalLine;
+                            }
+                        }
+                        cout << endl;
+                        if (i != x1 - 1)
+                        {
+                            cout << middleLeftCorner;
+                            for (int j = 0; j < y1 - 1; j++)
+                            {
+                                for (int it = 0; it < 5; it++)
+                                    cout << horizontalLine;
+                                cout << middle;
+                            }
+                            for (int it = 0; it < 5; it++)
+                                cout << horizontalLine;
+                            cout << middleRightCorner << endl;
+                        }
+                    }
+                    // خط آخر جدول
+                    cout << lowerLeftCorner;
+                    for (int ix = 0; ix < y1 - 1; ix++)
+                    {
+                        for (int it = 0; it < 5; it++)
+                            cout << horizontalLine;
+                        cout << lower;
+                    }
+                    for (int it = 0; it < 5; it++)
+                        cout << horizontalLine;
+                    cout << lowerRightCorner;
+
+                    //*******//
+                }
+            }
+            break;
+        }
+        case 'u':
+        {
+            if (i1 != 0)
+            {
+                if (tab[i1 - 1][j1] != 0)
+                {
+                    i1--;
+                    system("cls");
+                    // Updated map
+                    int i = 0, j = 0;
+                    char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
+                    // خط اول جدول
+                    cout << upperLeftCorner;
+                    for (int it = 0; it < y1 - 1; it++)
+                    {
+                        for (int ix = 0; ix < 5; ix++)
+                            cout << horizontalLine;
+                        cout << upper;
+                    }
+                    for (int it = 0; it < 5; it++)
+                        cout << horizontalLine;
+                    cout << upperRightCorner << endl;
+                    // n خط وسط جدول
+
+                    for (int i = 0; i < x1; i++)
+                    {
+                        cout << verticalLine;
+                        for (int j = 0; j < y1; j++)
+                        {
+                            if (tab[i][j] >= 0)
+                            {
+                                if (i == i1 && j == j1)
+                                {
+                                    setTextColor(LIGHT_GREEN);
+                                }
+                                cout << "  " << tab[i][j] << "  ";
+                                setTextColor(LIGHT_WHITE);
+                                cout << verticalLine;
+                            }
+                            else
+                            {
+                                if (i == i1 && j == j1)
+                                {
+                                    setTextColor(LIGHT_GREEN);
+                                }
+                                cout << " " << tab[i][j] << "  ";
+                                setTextColor(LIGHT_WHITE);
+                                cout << verticalLine;
+                            }
+                        }
+                        cout << endl;
+                        if (i != x1 - 1)
+                        {
+                            cout << middleLeftCorner;
+                            for (int j = 0; j < y1 - 1; j++)
+                            {
+                                for (int it = 0; it < 5; it++)
+                                    cout << horizontalLine;
+                                cout << middle;
+                            }
+                            for (int it = 0; it < 5; it++)
+                                cout << horizontalLine;
+                            cout << middleRightCorner << endl;
+                        }
+                    }
+                    // خط آخر جدول
+                    cout << lowerLeftCorner;
+                    for (int ix = 0; ix < y1 - 1; ix++)
+                    {
+                        for (int it = 0; it < 5; it++)
+                            cout << horizontalLine;
+                        cout << lower;
+                    }
+                    for (int it = 0; it < 5; it++)
+                        cout << horizontalLine;
+                    cout << lowerRightCorner;
+
+                    //*******//
+                }
+            }
+            break;
+        }
+        case 'd':
+        {
+            if (i1 != x1 - 1)
+            {
+                if (tab[i1 + 1][j1] != 0)
+                {
+                    i1++;
+                    system("cls");
+                    // Updated map
+                    int i = 0, j = 0;
+                    char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
+                    // خط اول جدول
+                    cout << upperLeftCorner;
+                    for (int it = 0; it < y1 - 1; it++)
+                    {
+                        for (int ix = 0; ix < 5; ix++)
+                            cout << horizontalLine;
+                        cout << upper;
+                    }
+                    for (int it = 0; it < 5; it++)
+                        cout << horizontalLine;
+                    cout << upperRightCorner << endl;
+                    // n خط وسط جدول
+
+                    for (int i = 0; i < x1; i++)
+                    {
+                        cout << verticalLine;
+                        for (int j = 0; j < y1; j++)
+                        {
+                            if (tab[i][j] >= 0)
+                            {
+                                if (i == i1 && j == j1)
+                                {
+                                    setTextColor(LIGHT_GREEN);
+                                }
+                                cout << "  " << tab[i][j] << "  ";
+                                setTextColor(LIGHT_WHITE);
+                                cout << verticalLine;
+                            }
+                            else
+                            {
+                                if (i == i1 && j == j1)
+                                {
+                                    setTextColor(LIGHT_GREEN);
+                                }
+                                cout << " " << tab[i][j] << "  ";
+                                setTextColor(LIGHT_WHITE);
+                                cout << verticalLine;
+                            }
+                        }
+                        cout << endl;
+                        if (i != x1 - 1)
+                        {
+                            cout << middleLeftCorner;
+                            for (int j = 0; j < y1 - 1; j++)
+                            {
+                                for (int it = 0; it < 5; it++)
+                                    cout << horizontalLine;
+                                cout << middle;
+                            }
+                            for (int it = 0; it < 5; it++)
+                                cout << horizontalLine;
+                            cout << middleRightCorner << endl;
+                        }
+                    }
+                    // خط آخر جدول
+                    cout << lowerLeftCorner;
+                    for (int ix = 0; ix < y1 - 1; ix++)
+                    {
+                        for (int it = 0; it < 5; it++)
+                            cout << horizontalLine;
+                        cout << lower;
+                    }
+                    for (int it = 0; it < 5; it++)
+                        cout << horizontalLine;
+                    cout << lowerRightCorner;
+
+                    //*******//
+
+                    if (i1 == x1 - 1 && j1 == y1 - 1)
+                        finish = true;
+                }
+            }
+            break;
+        }
+
+            default:{
+            cout << "Please enter r, l, u or d";
+            break;
+            }
+        }
+    } while (!finish);
+    
+}
