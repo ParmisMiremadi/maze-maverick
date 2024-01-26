@@ -40,7 +40,10 @@ int main ()
     
     ifstream file("maps.txt");
     vector<string> maps;
-    string map; unsigned choice; string filename;string line;
+    string map;
+    unsigned choice;
+    string filename;
+    string line;
     int element;
     vector<int> vec;
     int x1, y1;
@@ -50,13 +53,14 @@ int main ()
         switch (cho){
         case 1:{//انتخاب نقشه مد نظر در فایل نقشه
         int z=1;
+        if (file.is_open()){
         cout << "Maps list:" << endl;
         while (file >> map){
             cout << z << ". " << map << endl;
             maps.push_back(map);
             file >> x1 >> y1;
-            tab=new int*[x1];
-
+            
+            tab = new int *[x1];
             for (int i=0; i<x1; i ++ ){
                 tab[i]=new int [y1];
                 for (int j=0; j<y1; j++)
@@ -102,9 +106,9 @@ int main ()
                 }
             }
             }
-            z++;
         }
         break;
+        }
         }
 
         case 2:{
@@ -230,11 +234,20 @@ int main ()
     bool finish=false;
     char move;
     int i1=0, j1=0;
+    bool Bool[x1][y1];
+    for (int it = 0; it < x1; it++)
+    {
+        for (int ix = 0; ix < y1; ix++)
+        {
+            Bool[it][ix] = false;
+        }
+    }
+    Bool[0][0] = true;
     cout << "In the map you've chosen, your current position is the upper left element of the table."
-     << "\nChoose your moves to get from the starting position to the lower right element, so that" 
-     << "\nthe sum of all the elements you've stepped on equals the last (lower right) element of \nthe table."
-     << " Also, the length of the path you take must equal " << p << "."
-     << "\nYour moves should be either one of these: r for right, l for left, u for up, d for down. \n";
+         << "\nChoose your moves to get from the starting position to the lower right element, so that"
+         << "\nthe sum of all the elements you've stepped on equals the last (lower right) element of \nthe table."
+         << " Also, the length of the path you take must equal " << p << "."
+         << "\nYour moves should be either one of these: r for right, l for left, u for up, d for down. \n";
     do {
         cin >> move;
         switch (move)
@@ -246,6 +259,7 @@ int main ()
                 if (j1 != y1 - 1)
                 {
                     j1++;
+                    Bool [i1][j1]=true;
                     answer.push_back(tab[i1][j1]);
                     system("cls");
                     // Updated map
@@ -271,7 +285,7 @@ int main ()
                         {
                             if (tab[i][j] >= 0)
                             {
-                                if (i == i1 && j == j1)
+                                if (Bool[i][j])
                                 {
                                     setTextColor(LIGHT_GREEN);
                                 }
@@ -281,7 +295,7 @@ int main ()
                             }
                             else
                             {
-                                if (i == i1 && j == j1)
+                                if (Bool[i][j])
                                 {
                                     setTextColor(LIGHT_GREEN);
                                 }
@@ -339,6 +353,7 @@ int main ()
                 if (tab[i1][j1-1] != 0)
                 {
                     j1--;
+                    Bool [i1][j1]=true;
                     answer.push_back(tab[i1][j1]);
                     system("cls");
                     // cout << "going left.\n";
@@ -365,7 +380,7 @@ int main ()
                         {
                             if (tab[i][j] >= 0)
                             {
-                                if (i == i1 && j == j1)
+                                if (Bool[i][j])
                                 {
                                     setTextColor(LIGHT_GREEN);
                                 }
@@ -375,7 +390,7 @@ int main ()
                             }
                             else
                             {
-                                if (i == i1 && j == j1)
+                                if (Bool[i][j])
                                 {
                                     setTextColor(LIGHT_GREEN);
                                 }
@@ -432,6 +447,7 @@ int main ()
                 if (tab[i1 - 1][j1] != 0)
                 {
                     i1--;
+                    Bool [i1][j1]=true;
                     answer.push_back(tab[i1][j1]);
                     system("cls");
                     // Updated map
@@ -456,7 +472,7 @@ int main ()
                         {
                             if (tab[i][j] >= 0)
                             {
-                                if (i == i1 && j == j1)
+                                if (Bool[i][j])
                                 {
                                     setTextColor(LIGHT_GREEN);
                                 }
@@ -466,7 +482,7 @@ int main ()
                             }
                             else
                             {
-                                if (i == i1 && j == j1)
+                                if (Bool[i][j])
                                 {
                                     setTextColor(LIGHT_GREEN);
                                 }
@@ -522,6 +538,7 @@ int main ()
                 if (tab[i1 + 1][j1] != 0)
                 {
                     i1++;
+                    Bool [i1][j1]=true;
                     answer.push_back(tab[i1][j1]);
                     system("cls");
                     // Updated map
@@ -547,7 +564,7 @@ int main ()
                         {
                             if (tab[i][j] >= 0)
                             {
-                                if (i == i1 && j == j1)
+                                if (Bool[i][j])
                                 {
                                     setTextColor(LIGHT_GREEN);
                                 }
@@ -557,7 +574,7 @@ int main ()
                             }
                             else
                             {
-                                if (i == i1 && j == j1)
+                                if (Bool[i][j])
                                 {
                                     setTextColor(LIGHT_GREEN);
                                 }
@@ -640,5 +657,30 @@ int main ()
       outputFile2.close();
     }
 
-    
+    //بررسی جواب
+    int size = answer.size();
+    // p طول
+    if ((size - 1) != p)
+    {
+        cout << "Your chosen path has the wrong length.\n";
+        cout << "You lose!" << endl;
+    }
+    else
+    {
+        int lastnum = answer[size - 1];
+        int sum = 0;
+        for (int i = 0; i < size - 1; i++)
+        {
+            sum = sum + answer[i];
+        }
+        if (sum != lastnum)
+        {
+            cout << "Wrong path.\n";
+            cout << "You lose!" << endl;
+        }
+        else
+        {
+            cout << "You have won!" << endl;
+        }
+    }
 }
