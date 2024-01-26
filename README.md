@@ -12,6 +12,7 @@ int main ()
     cin >> x;
     cout << "Enter number of columns:";
     cin >> y; 
+    //اسم نقشه
     cout << "Enetr the name of the map: ";   
     string Name;
     cin >> Name;
@@ -19,10 +20,9 @@ int main ()
     int p=x+y-2;
     int al=-3, au=3, bl=2, bu=5;
     int j=0, i=0, sum=0;
-    // cout << sum <<endl;
     //مشخص کردن m
     int table[x][y];
-for (i=0; i<x; i++){
+    for (i=0; i<x; i++){
         table[i][j]=rand()%6-3;
         while (table[i][j]==0){
             table[i][j]=rand()%6-3;
@@ -30,9 +30,6 @@ for (i=0; i<x; i++){
         sum+=table[i][j];
 
     }
-    // for (i=0; i<x; i++){
-    //     cout << table[i][j] << endl;
-    // }
     i=x-1;
     for (j=1; j<y-1; j++){
         table[i][j]=rand()%6-3;
@@ -80,10 +77,7 @@ for (i=0; i<x; i++){
             }
         }
     }
-    //اسم نقشه
-
-
-
+    
     //رسم جدول
 
         char upperLeftCorner=218, horizontalLine=196, upperRightCorner=191, verticalLine=179, middle=197, lowerRightCorner=217, middleLeftCorner=195, middleRightCorner=180, lowerLeftCorner=192, upper=194, lower=193;
@@ -134,16 +128,16 @@ for (i=0; i<x; i++){
     //saving table in file "maps.txt"
 
     ofstream fout;
-    fout.open("maps.txt");
+    fout.open("maps.txt",ios::app);
     //name of the map:
     fout << Name << endl;
-    fout << x << y << endl;
+    fout << x << " " << y << "\t";
     
     for (int i=0; i<x; i++){
         for (int j=0; j<y; j++){
-            fout << table[i][j] << "\t";
+            fout << table[i][j] << "\n";
         }
     }
-    fout << endl;
+    
 
 }
