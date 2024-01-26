@@ -33,8 +33,7 @@ short setTextColor(const ConsoleColors foreground)
 int main ()
 {
     //Menu
-    cout << "Enter one of the following options:" << endl;
-    cout << "1. Choose from existing maps" << endl << "2. Import a custum map" << endl;
+    
     int cho;
     int**tab;
     
@@ -47,8 +46,13 @@ int main ()
     int element;
     vector<int> vec;
     int x1, y1;
+    int xtemp, ytemp;
     ifstream file1(filename);
-    do{
+    do
+    {
+        cout << "Enter one of the following options:" << endl;
+        cout << "1. Choose from existing maps" << endl
+             << "2. Import a custum map" << endl;
         cin >> cho;
         switch (cho){
         case 1:{//انتخاب نقشه مد نظر در فایل نقشه
@@ -68,6 +72,7 @@ int main ()
             }
             z++;
         }
+        file.close();
 
         
         cout << "Please enter the number of your desired map: ";
@@ -77,7 +82,7 @@ int main ()
             cout << maps[choice-1] << ": " << endl;
             ofstream writeNameInFile("history.txt", ios::app);
             if (writeNameInFile.is_open()){
-                writeNameInFile << "Map's name: " << maps[choice-1] << endl;
+                writeNameInFile << maps[choice-1] << endl;
                 writeNameInFile.close();
             }
         }
@@ -85,10 +90,13 @@ int main ()
         {
             cout << "The entered number is not valid" << endl;
         }
+
+        file.open("maps.txt");
         while (file >> map){
-            file >> x1 >> y1;
+            
             if (map == maps[choice - 1])
             {
+                file >> x1 >> y1;
                 tab = new int *[x1];
 
                 for (int i = 0; i < x1; i++)
@@ -99,10 +107,11 @@ int main ()
                 }
             }
             else {
-            int temp[x1][y1];
+            file >> xtemp >> ytemp;
+            int b;
             for (int i=0; i<x1; i ++ ){
                 for (int j=0; j<y1; j++){
-                    file >> temp[i][j];
+                    file >> b;
                 }
             }
             }
@@ -149,7 +158,7 @@ int main ()
         break;
         }
     }
-    } while (cho!=1 && cho!=2);
+    } while (cho != 1 && cho != 2);
     //********************************************************************************************//
     //********************************************************************************************//
     int p=x1+y1-2;
@@ -160,7 +169,7 @@ int main ()
     ofstream outputFile("history.txt", ios::app);
     if (outputFile.is_open()) 
     {
-      outputFile<<"User name: "<<name<<endl;
+      outputFile << name << endl;
       outputFile.close();
     }
     //رسم جدول
@@ -639,7 +648,7 @@ int main ()
     ofstream outputFile1("history.txt", ios::app);
     if (outputFile1.is_open())
     { 
-      outputFile1<<"Duration: "<<duration<<" seconds"<<endl;
+      outputFile1 << duration << endl;
       outputFile1.close();
     }
     //بررسی جواب
@@ -653,17 +662,20 @@ int main ()
     ofstream outputFile2("history.txt", ios::app); 
     if (outputFile2.is_open()) 
     {
-      outputFile2 << "Date: " << year << "/" << month << "/" << day << endl;
+      outputFile2 << year << "/" << month << "/" << day << endl;
       outputFile2.close();
     }
 
     //بررسی جواب
+    ofstream outF("history.txt", ios::app);
+
     int size = answer.size();
     // p طول
     if ((size - 1) != p)
     {
         cout << "Your chosen path has the wrong length.\n";
         cout << "You lose!" << endl;
+        outF << "Loss" << endl;
     }
     else
     {
@@ -677,10 +689,12 @@ int main ()
         {
             cout << "Wrong path.\n";
             cout << "You lose!" << endl;
+            outF << "Loss" << endl;
         }
         else
         {
             cout << "You have won!" << endl;
+            outF << "Win" << endl;
         }
     }
 }
