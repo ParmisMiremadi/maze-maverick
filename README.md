@@ -177,9 +177,25 @@ int main ()
     for (int i=0; i<x1; i++){
         cout << verticalLine;
         for (int j=0; j<y1; j++){
-            if (tab[i][j] >=0)
-                cout << "  " << tab[i][j] << "  " << verticalLine;
-            else {cout << " " << tab[i][j] << "  " << verticalLine;}
+            if (tab[i][j] >=0){
+                if (i == 0 && j == 0)
+                {
+                    setTextColor(LIGHT_GREEN);
+                }
+                cout << "  " << tab[i][j] << "  ";
+                setTextColor(LIGHT_WHITE);
+                cout << verticalLine;
+            }
+            else
+            {
+                if (i == 0 && j == 0)
+                {
+                    setTextColor(LIGHT_GREEN);
+                }
+                cout << " " << tab[i][j] << "  ";
+                setTextColor(LIGHT_WHITE);
+                cout << verticalLine;
+            }
         }
         cout << endl;
         if (i!=x1-1){
@@ -218,7 +234,7 @@ int main ()
      << "\nChoose your moves to get from the starting position to the lower right element, so that" 
      << "\nthe sum of all the elements you've stepped on equals the last (lower right) element of \nthe table."
      << " Also, the length of the path you take must equal " << p << "."
-     << "\nYour moves should be either one of these: r for right, l for left, u for up, d for down \n";
+     << "\nYour moves should be either one of these: r for right, l for left, u for up, d for down. \n";
     do {
         cin >> move;
         switch (move)
@@ -232,7 +248,6 @@ int main ()
                     j1++;
                     answer.push_back(tab[i1][j1]);
                     system("cls");
-                    // cout << "going right:\n";
                     // Updated map
                     int i = 0, j = 0;
                     char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
@@ -306,7 +321,7 @@ int main ()
                     //*******//
                     if (j1 == y1 - 1 && i1 == x1 - 1)
                         finish = true;
-                    else { cout << "Enter your next move: \n"; }
+                    else { cout <<"Choose r for right, l for left, u for up, d for down. \n" << "Enter your next move: \n"; }
                 }
                 else {
                     cout << "Can't go further right, sorry. Please choose another move.\n";
@@ -395,7 +410,7 @@ int main ()
                     for (int it = 0; it < 5; it++)
                         cout << horizontalLine;
                     cout << lowerRightCorner << endl;
-                    cout << "Enter your next move: \n";
+                    cout <<"Choose r for right, l for left, u for up, d for down. \n" << "Enter your next move: \n";
 
                     //*******//
                 }
@@ -419,7 +434,6 @@ int main ()
                     i1--;
                     answer.push_back(tab[i1][j1]);
                     system("cls");
-                    // cout << "going up.\n";
                     // Updated map
                     char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
                     // خط اول جدول
@@ -487,7 +501,7 @@ int main ()
                     for (int it = 0; it < 5; it++)
                         cout << horizontalLine;
                     cout << lowerRightCorner << endl;
-                    cout << "Enter your next move: \n";
+                    cout <<"Choose r for right, l for left, u for up, d for down. \n" << "Enter your next move: \n";
 
                     //*******//
                 }
@@ -510,7 +524,6 @@ int main ()
                     i1++;
                     answer.push_back(tab[i1][j1]);
                     system("cls");
-                    cout << "going down.\n";
                     // Updated map
                     int i = 0, j = 0;
                     char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
@@ -584,15 +597,16 @@ int main ()
 
                     if (i1 == x1 - 1 && j1 == y1 - 1)
                         finish = true;
-                    else { cout << "Enter your next move: \n"; }
+                    else { cout <<"Choose r for right, l for left, u for up, d for down. \n" << "Enter your next move: \n"; }
                 }
-                else {
-                    cout << "Can't go further down, sorry. Please choose another move.\n";
-                }
-            }
-            else if (tab[i1+1][j1] == 0){
+                else if (tab[i1+1][j1] == 0){
                 cout << "Sorry! You've encountered a block. Try another move.\n";
+                }                
             }
+            else {
+                    cout << "Can't go further down, sorry. Please choose another move.\n";
+            }
+            
             break;
         }
 
