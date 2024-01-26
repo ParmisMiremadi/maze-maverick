@@ -1,14 +1,15 @@
-//بررسی جواب بازی
 #include <iostream>
+#include <fstream>
 using namespace std;
 int main() 
 {
   //c قبلا تعریف شده
   int size=sizeof(c)/sizeof(c[0]);
+  ofstream outputFile("history.txt");
   //p طول 
   if ((size-1)!=p)
   {
-    cout<<"You lose"<<endl;
+    outputFile<<"Result: You lose"<<endl;
   }
   else 
   {
@@ -20,12 +21,13 @@ int main()
     }
     if(sum!=lastnum)
     {
-      cout<<"You lose"<<endl;
+      outputFile<<"Result: You lose"<<endl;
     }
     else
     {
-      cout<<"You have won"<<endl;
+      outputFile<<"Result: You have won"<<endl;
     }
   }
+  outputFile.close();
 return 0;
 }
