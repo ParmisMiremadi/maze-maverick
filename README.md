@@ -92,29 +92,37 @@ int main ()
         }
 
         file.open("maps.txt");
-        while (file >> map){
-            
-            if (map == maps[choice - 1])
+        if (file.is_open())
+        {
+            while (file >> map)
             {
-                file >> x1 >> y1;
-                tab = new int *[x1];
 
-                for (int i = 0; i < x1; i++)
+                if (map == maps[choice - 1])
                 {
-                    tab[i] = new int[y1];
-                    for (int j = 0; j < y1; j++)
-                        file >> tab[i][j];
+                    file >> x1 >> y1;
+                    tab = new int *[x1];
+
+                    for (int i = 0; i < x1; i++)
+                    {
+                        tab[i] = new int[y1];
+                        for (int j = 0; j < y1; j++)
+                            file >> tab[i][j];
+                    }
+                }
+                else
+                {
+                    file >> xtemp >> ytemp;
+                    int b;
+                    for (int i = 0; i < x1; i++)
+                    {
+                        for (int j = 0; j < y1; j++)
+                        {
+                            file >> b;
+                        }
+                    }
                 }
             }
-            else {
-            file >> xtemp >> ytemp;
-            int b;
-            for (int i=0; i<x1; i ++ ){
-                for (int j=0; j<y1; j++){
-                    file >> b;
-                }
-            }
-            }
+            file.close();
         }
         break;
         }
@@ -148,7 +156,7 @@ int main ()
             } 
             else 
             {
-                cout<<"Unable to open file"<<endl;
+                cout << "Unable to open file" << endl;
             }
             break;
         }
@@ -164,7 +172,7 @@ int main ()
     int p=x1+y1-2;
     //Getting username from the user
     string name;
-    cout<<"Please enter your username: ";
+    cout << "Please enter your username: ";
     cin >> name;
     ofstream outputFile("history.txt", ios::app);
     if (outputFile.is_open()) 
@@ -689,12 +697,18 @@ int main ()
         {
             cout << "Wrong path.\n";
             cout << "You lose!" << endl;
-            outF << "Loss" << endl;
+            if (outF.is_open())
+            {
+                outF << "Loss" << endl;
+            }
         }
         else
         {
             cout << "You have won!" << endl;
-            outF << "Win" << endl;
+            if (outF.is_open())
+            {
+                outF << "Win" << endl;
+            }
         }
     }
 }
