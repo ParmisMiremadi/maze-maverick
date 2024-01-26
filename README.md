@@ -107,6 +107,7 @@ void CreateANewMap()
     cin >> x;
     cout << "Enter number of columns:";
     cin >> y;
+    // اسم نقشه
     cout << "Enetr the name of the map: ";
     string Name;
     cin >> Name;
@@ -138,6 +139,29 @@ void CreateANewMap()
     // cout << sum <<endl;
     // مشخص کردن m
     table[x - 1][y - 1] = sum;
+
+    // تعیین بقیه خانه های جدول
+    for (i = 0; i < x - 1; i++)
+    {
+        for (j = 1; j < y; j++)
+        {
+            // for (int o=0; o<numberOfBlocks; o++){
+            // if (i==X1[o] && j==Y1[o]){
+            //     table[i][j]=0;
+            //     break;
+            // }
+            // else {
+            table[i][j] = rand() % (au - al) + al;
+            while (table[i][j] == 0)
+            {
+                table[i][j] = rand() % 6 - 3;
+            }
+            // break;
+            //     }
+            // }
+        }
+    }
+
     // تعیین بلوک های صفر
     int numberOfBlocks = rand() % (bu - bl) + bl;
     int X1[numberOfBlocks], Y1[numberOfBlocks];
@@ -158,31 +182,6 @@ void CreateANewMap()
         }
         table[X1[o]][Y1[o]] = 0;
     }
-    // تعیین بقیه خانه های جدول
-    for (i = 0; i < x - 1; i++)
-    {
-        for (j = 1; j < y; j++)
-        {
-            for (int o = 0; o < numberOfBlocks; o++)
-            {
-                if (i == X1[o] && j == Y1[o])
-                {
-                    table[i][j] = 0;
-                    break;
-                }
-                else
-                {
-                    table[i][j] = rand() % (au - al) + al;
-                    while (table[i][j] == 0)
-                    {
-                        table[i][j] = rand() % 6 - 3;
-                    }
-                    break;
-                }
-            }
-        }
-    }
-    // اسم نقشه
 
     // رسم جدول
 
@@ -237,7 +236,7 @@ void CreateANewMap()
     }
     for (int it = 0; it < 5; it++)
         cout << horizontalLine;
-    cout << lowerRightCorner << endl;
+    cout << lowerRightCorner;
 
     // saving table in file "maps.txt"
 
@@ -321,33 +320,37 @@ void Playground()
                 }
 
                 file.open("maps.txt");
-                while (file >> map)
+                if (file.is_open())
                 {
-
-                    if (map == maps[choice - 1])
+                    while (file >> map)
                     {
-                        file >> x1 >> y1;
-                        tab = new int *[x1];
 
-                        for (int i = 0; i < x1; i++)
+                        if (map == maps[choice - 1])
                         {
-                            tab[i] = new int[y1];
-                            for (int j = 0; j < y1; j++)
-                                file >> tab[i][j];
-                        }
-                    }
-                    else
-                    {
-                        file >> xtemp >> ytemp;
-                        int b;
-                        for (int i = 0; i < x1; i++)
-                        {
-                            for (int j = 0; j < y1; j++)
+                            file >> x1 >> y1;
+                            tab = new int *[x1];
+
+                            for (int i = 0; i < x1; i++)
                             {
-                                file >> b;
+                                tab[i] = new int[y1];
+                                for (int j = 0; j < y1; j++)
+                                    file >> tab[i][j];
+                            }
+                        }
+                        else
+                        {
+                            file >> xtemp >> ytemp;
+                            int b;
+                            for (int i = 0; i < x1; i++)
+                            {
+                                for (int j = 0; j < y1; j++)
+                                {
+                                    file >> b;
+                                }
                             }
                         }
                     }
+                    file.close();
                 }
                 break;
             }
@@ -951,12 +954,18 @@ void Playground()
         {
             cout << "Wrong path.\n";
             cout << "You lose!" << endl;
-            outF << "Loss" << endl;
+            if (outF.is_open())
+            {
+                outF << "Loss" << endl;
+            }
         }
         else
         {
             cout << "You have won!" << endl;
-            outF << "Win" << endl;
+            if (outF.is_open())
+            {
+                outF << "Win" << endl;
+            }
         }
     }
 }
