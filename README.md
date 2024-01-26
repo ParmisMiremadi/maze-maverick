@@ -90,7 +90,7 @@ int main()
             exit(0);
         }
         default:
-        {            
+        {
             system("cls");
             cout << "Please enter one of the following numbers: " << endl;
             break;
@@ -99,139 +99,158 @@ int main()
     } while (true);
     return 0;
 }
-//function defenitions:
+// function defenitions:
 void CreateANewMap()
 {
     int x, y;
     cout << "Enter number of lines:";
     cin >> x;
     cout << "Enter number of columns:";
-    cin >> y; 
-    cout << "Enetr the name of the map: ";   
+    cin >> y;
+    cout << "Enetr the name of the map: ";
     string Name;
     cin >> Name;
 
-    int p=x+y-2;
-    int al=-3, au=3, bl=2, bu=5;
-    int j=0, i=0, sum=0;
-    //مشخص کردن m
+    int p = x + y - 2;
+    int al = -3, au = 3, bl = 2, bu = 5;
+    int j = 0, i = 0, sum = 0;
+    // مشخص کردن m
     int table[x][y];
-    for (i=0; i<x; i++){
-        table[i][j]=rand()%6-3;
-        while (table[i][j]==0){
-            table[i][j]=rand()%6-3;
+    for (i = 0; i < x; i++)
+    {
+        table[i][j] = rand() % 6 - 3;
+        while (table[i][j] == 0)
+        {
+            table[i][j] = rand() % 6 - 3;
         }
-        sum+=table[i][j];
-
+        sum += table[i][j];
     }
-    i=x-1;
-    for (j=1; j<y-1; j++){
-        table[i][j]=rand()%6-3;
-        while (table[i][j]==0){
-            table[i][j]=rand()%6-3;
+    i = x - 1;
+    for (j = 1; j < y - 1; j++)
+    {
+        table[i][j] = rand() % 6 - 3;
+        while (table[i][j] == 0)
+        {
+            table[i][j] = rand() % 6 - 3;
         }
-        sum+=table[i][j];
-
+        sum += table[i][j];
     }
     // cout << sum <<endl;
-    //مشخص کردن m
-    table[x-1][y-1]=sum;
-    //تعیین بلوک های صفر
-    int numberOfBlocks=rand()%(bu-bl)+bl;
+    // مشخص کردن m
+    table[x - 1][y - 1] = sum;
+    // تعیین بلوک های صفر
+    int numberOfBlocks = rand() % (bu - bl) + bl;
     int X1[numberOfBlocks], Y1[numberOfBlocks];
-    for (int o=0; o<numberOfBlocks; o++){
-        X1[o]=rand()%(x-2);
-        Y1[o]=rand()%(y-2)+1;
-        
+    for (int o = 0; o < numberOfBlocks; o++)
+    {
+        X1[o] = rand() % (x - 2);
+        Y1[o] = rand() % (y - 2) + 1;
     }
-    for (int o=0; o<numberOfBlocks; o++){
-        for (int z=numberOfBlocks-1; z>=numberOfBlocks-1-o; z--){
-            if (X1[o]==X1[z] && Y1[o]==Y1[z]){
-                X1[o]=rand()%(x-2);
-                Y1[o]=rand()%(y-2)+1;
+    for (int o = 0; o < numberOfBlocks; o++)
+    {
+        for (int z = numberOfBlocks - 1; z >= numberOfBlocks - 1 - o; z--)
+        {
+            if (X1[o] == X1[z] && Y1[o] == Y1[z])
+            {
+                X1[o] = rand() % (x - 2);
+                Y1[o] = rand() % (y - 2) + 1;
             }
         }
-        table[X1[o]][Y1[o]]=0;
+        table[X1[o]][Y1[o]] = 0;
     }
-     //تعیین بقیه خانه های جدول
-    for (i=0; i<x-1; i++){
-        for (j=1; j<y; j++){
-            for (int o=0; o<numberOfBlocks; o++){
-                if (i==X1[o] && j==Y1[o]){
-                    table[i][j]=0;
+    // تعیین بقیه خانه های جدول
+    for (i = 0; i < x - 1; i++)
+    {
+        for (j = 1; j < y; j++)
+        {
+            for (int o = 0; o < numberOfBlocks; o++)
+            {
+                if (i == X1[o] && j == Y1[o])
+                {
+                    table[i][j] = 0;
                     break;
                 }
-                else {
-                    table[i][j]=rand()%(au-al)+al;
-                    while (table[i][j]==0){
-                        table[i][j]=rand()%6-3;
+                else
+                {
+                    table[i][j] = rand() % (au - al) + al;
+                    while (table[i][j] == 0)
+                    {
+                        table[i][j] = rand() % 6 - 3;
                     }
                     break;
                 }
             }
         }
     }
-    //اسم نقشه
+    // اسم نقشه
 
+    // رسم جدول
 
-
-    //رسم جدول
-
-        char upperLeftCorner=218, horizontalLine=196, upperRightCorner=191, verticalLine=179, middle=197, lowerRightCorner=217, middleLeftCorner=195, middleRightCorner=180, lowerLeftCorner=192, upper=194, lower=193;
-    //خط اول جدول
+    char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
+    // خط اول جدول
     cout << upperLeftCorner;
-    for (int it=0; it<y-1; it++){
-        for (int i=0; i<5; i++)
+    for (int it = 0; it < y - 1; it++)
+    {
+        for (int i = 0; i < 5; i++)
             cout << horizontalLine;
         cout << upper;
     }
-    for (int it=0; it<5; it++)
+    for (int it = 0; it < 5; it++)
         cout << horizontalLine;
     cout << upperRightCorner << endl;
-    //n خط وسط جدول
-    
-    for (int i=0; i<x; i++){
+    // n خط وسط جدول
+
+    for (int i = 0; i < x; i++)
+    {
         cout << verticalLine;
-        for (int j=0; j<y; j++){
-            if (table[i][j] >=0)
+        for (int j = 0; j < y; j++)
+        {
+            if (table[i][j] >= 0)
                 cout << "  " << table[i][j] << "  " << verticalLine;
-            else {cout << " " << table[i][j] << "  " << verticalLine;}
+            else
+            {
+                cout << " " << table[i][j] << "  " << verticalLine;
+            }
         }
         cout << endl;
-        if (i!=x-1){
+        if (i != x - 1)
+        {
             cout << middleLeftCorner;
-            for (int j=0; j<y-1; j++){
-             for (int it=0; it<5; it++)
+            for (int j = 0; j < y - 1; j++)
+            {
+                for (int it = 0; it < 5; it++)
                     cout << horizontalLine;
                 cout << middle;
             }
-            for (int it=0; it<5; it++)
+            for (int it = 0; it < 5; it++)
                 cout << horizontalLine;
             cout << middleRightCorner << endl;
         }
     }
-    //خط آخر جدول
-    cout <<lowerLeftCorner;
-    for (int i=0; i<y-1; i++){
-        for (int it=0; it<5; it++)
+    // خط آخر جدول
+    cout << lowerLeftCorner;
+    for (int i = 0; i < y - 1; i++)
+    {
+        for (int it = 0; it < 5; it++)
             cout << horizontalLine;
-        cout << lower;       
+        cout << lower;
     }
-    for (int it=0; it<5; it++)
+    for (int it = 0; it < 5; it++)
         cout << horizontalLine;
     cout << lowerRightCorner << endl;
 
-    
-    //saving table in file "maps.txt"
+    // saving table in file "maps.txt"
 
     ofstream fout;
-    fout.open("maps.txt",ios::app);
-    //name of the map:
+    fout.open("maps.txt", ios::app);
+    // name of the map:
     fout << Name << endl;
     fout << x << " " << y << "\t";
-    
-    for (int i=0; i<x; i++){
-        for (int j=0; j<y; j++){
+
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < y; j++)
+        {
             fout << table[i][j] << "\n";
         }
     }
@@ -240,8 +259,8 @@ void CreateANewMap()
 void Playground()
 {
     int cho;
-    int**tab;
-    
+    int **tab;
+
     ifstream file("maps.txt");
     vector<string> maps;
     string map;
@@ -259,143 +278,160 @@ void Playground()
         cout << "1. Choose from existing maps" << endl
              << "2. Import a custum map" << endl;
         cin >> cho;
-        switch (cho){
-        case 1:{//انتخاب نقشه مد نظر در فایل نقشه
-        int z=1;
-        if (file.is_open()){
-        cout << "Maps list:" << endl;
-        while (file >> map){
-            cout << z << ". " << map << endl;
-            maps.push_back(map);
-            file >> x1 >> y1;
-            
-            tab = new int *[x1];
-            for (int i=0; i<x1; i ++ ){
-                tab[i]=new int [y1];
-                for (int j=0; j<y1; j++)
-                    file >> tab[i][j];
-            }
-            z++;
-        }
-        file.close();
-
-        
-        cout << "Please enter the number of your desired map: ";
-        cin >> choice;
-        if (choice>0 && choice<=maps.size())
+        switch (cho)
         {
-            cout << maps[choice-1] << ": " << endl;
-            ofstream writeNameInFile("history.txt", ios::app);
-            if (writeNameInFile.is_open()){
-                writeNameInFile << maps[choice-1] << endl;
-                writeNameInFile.close();
-            }
-        }
-        else 
-        {
-            cout << "The entered number is not valid" << endl;
-        }
-
-        file.open("maps.txt");
-        while (file >> map){
-            
-            if (map == maps[choice - 1])
+        case 1:
+        { // انتخاب نقشه مد نظر در فایل نقشه
+            int z = 1;
+            if (file.is_open())
             {
-                file >> x1 >> y1;
-                tab = new int *[x1];
+                cout << "Maps list:" << endl;
+                while (file >> map)
+                {
+                    cout << z << ". " << map << endl;
+                    maps.push_back(map);
+                    file >> x1 >> y1;
 
+                    tab = new int *[x1];
+                    for (int i = 0; i < x1; i++)
+                    {
+                        tab[i] = new int[y1];
+                        for (int j = 0; j < y1; j++)
+                            file >> tab[i][j];
+                    }
+                    z++;
+                }
+                file.close();
+
+                cout << "Please enter the number of your desired map: ";
+                cin >> choice;
+                if (choice > 0 && choice <= maps.size())
+                {
+                    cout << maps[choice - 1] << ": " << endl;
+                    ofstream writeNameInFile("history.txt", ios::app);
+                    if (writeNameInFile.is_open())
+                    {
+                        writeNameInFile << maps[choice - 1] << endl;
+                        writeNameInFile.close();
+                    }
+                }
+                else
+                {
+                    cout << "The entered number is not valid" << endl;
+                }
+
+                file.open("maps.txt");
+                while (file >> map)
+                {
+
+                    if (map == maps[choice - 1])
+                    {
+                        file >> x1 >> y1;
+                        tab = new int *[x1];
+
+                        for (int i = 0; i < x1; i++)
+                        {
+                            tab[i] = new int[y1];
+                            for (int j = 0; j < y1; j++)
+                                file >> tab[i][j];
+                        }
+                    }
+                    else
+                    {
+                        file >> xtemp >> ytemp;
+                        int b;
+                        for (int i = 0; i < x1; i++)
+                        {
+                            for (int j = 0; j < y1; j++)
+                            {
+                                file >> b;
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+        }
+
+        case 2:
+        {
+            cout << "Enter the name of the file: ";
+            cin >> filename;
+            if (file1.is_open())
+            {
+                // فرض بر اینکه در فایل مورد نظر،اول اسم نقشه، بعد تعداد سطرها
+                //  بعد تعداد ستون ها و بعد به ترتیباعضای آرایه ذخیره شده اند
+                while (file1 >> line)
+                {
+                    cout << line << ": " << endl; // the name of the map
+                    file1 >> x1 >> y1;            // getting the size of the table from the file.
+                    while (file >> element)       // getting the elements of the array(table)
+                    {
+                        vec.push_back(element);
+                    }
+                }
+
+                int b = 0;
                 for (int i = 0; i < x1; i++)
-                {
-                    tab[i] = new int[y1];
+                { // making the 2d array, tab
                     for (int j = 0; j < y1; j++)
-                        file >> tab[i][j];
+                    {
+                        tab[i][j] = vec[b];
+                        b++;
+                    }
                 }
-            }
-            else {
-            file >> xtemp >> ytemp;
-            int b;
-            for (int i=0; i<x1; i ++ ){
-                for (int j=0; j<y1; j++){
-                    file >> b;
-                }
-            }
-            }
-        }
-        break;
-        }
-        }
-
-        case 2:{
-        cout << "Enter the name of the file: ";
-        cin >> filename;
-        if (file1.is_open()) 
-        {
-            //فرض بر اینکه در فایل مورد نظر،اول اسم نقشه، بعد تعداد سطرها 
-            // بعد تعداد ستون ها و بعد به ترتیباعضای آرایه ذخیره شده اند
-            while (file1 >> line)
-            {
-            cout << line << ": " << endl;//the name of the map
-            file1 >> x1 >> y1;//getting the size of the table from the file.
-                while (file>>element)//getting the elements of the array(table) 
-                {
-                    vec.push_back(element);
-                }
-            }
-            
-            int b=0;
-            for (int i=0; i<x1; i++){//making the 2d array, tab
-                for (int j=0; j<y1; j++){
-                    tab[i][j]=vec[b];
-                    b++;
-                }
-            }
                 file1.close();
-            } 
-            else 
+            }
+            else
             {
-                cout<<"Unable to open file"<<endl;
+                cout << "Unable to open file" << endl;
             }
             break;
         }
 
-        default:{
-        cout << "No such option! Please enter either 1 or 2.";
-        break;
+        default:
+        {
+            cout << "No such option! Please enter either 1 or 2.";
+            break;
         }
-    }
+        }
     } while (cho != 1 && cho != 2);
     //********************************************************************************************//
     //********************************************************************************************//
-    int p=x1+y1-2;
-    //Getting username from the user
+    int p = x1 + y1 - 2;
+    // Getting username from the user
     string name;
-    cout<<"Please enter your username: ";
+    cout << "Please enter your username: ";
     cin >> name;
     ofstream outputFile("history.txt", ios::app);
-    if (outputFile.is_open()) 
+    if (outputFile.is_open())
     {
-      outputFile << name << endl;
-      outputFile.close();
+        outputFile << name << endl;
+        outputFile.close();
     }
-    //رسم جدول
-    int i=0, j=0;
-    char upperLeftCorner=218, horizontalLine=196, upperRightCorner=191, verticalLine=179, middle=197, lowerRightCorner=217, middleLeftCorner=195, middleRightCorner=180, lowerLeftCorner=192, upper=194, lower=193;
-    //خط اول جدول
+    // رسم جدول
+    int i = 0, j = 0;
+    char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
+    // خط اول جدول
     cout << upperLeftCorner;
-    for (int it=0; it<y1-1; it++){
-        for (int ix=0; ix<5; ix++)
+    for (int it = 0; it < y1 - 1; it++)
+    {
+        for (int ix = 0; ix < 5; ix++)
             cout << horizontalLine;
         cout << upper;
     }
-    for (int it=0; it<5; it++)
+    for (int it = 0; it < 5; it++)
         cout << horizontalLine;
     cout << upperRightCorner << endl;
-    //n خط وسط جدول
-    
-    for (int i=0; i<x1; i++){
+    // n خط وسط جدول
+
+    for (int i = 0; i < x1; i++)
+    {
         cout << verticalLine;
-        for (int j=0; j<y1; j++){
-            if (tab[i][j] >=0){
+        for (int j = 0; j < y1; j++)
+        {
+            if (tab[i][j] >= 0)
+            {
                 if (i == 0 && j == 0)
                 {
                     setTextColor(LIGHT_GREEN);
@@ -416,38 +452,41 @@ void Playground()
             }
         }
         cout << endl;
-        if (i!=x1-1){
+        if (i != x1 - 1)
+        {
             cout << middleLeftCorner;
-            for (int j=0; j<y1-1; j++){
-             for (int it=0; it<5; it++)
+            for (int j = 0; j < y1 - 1; j++)
+            {
+                for (int it = 0; it < 5; it++)
                     cout << horizontalLine;
                 cout << middle;
             }
-            for (int it=0; it<5; it++)
+            for (int it = 0; it < 5; it++)
                 cout << horizontalLine;
             cout << middleRightCorner << endl;
         }
     }
-    //خط آخر جدول
-    cout <<lowerLeftCorner;
-    for (int ix=0; ix<y1-1; ix++){
-        for (int it=0; it<5; it++)
+    // خط آخر جدول
+    cout << lowerLeftCorner;
+    for (int ix = 0; ix < y1 - 1; ix++)
+    {
+        for (int it = 0; it < 5; it++)
             cout << horizontalLine;
-        cout << lower;       
+        cout << lower;
     }
-    for (int it=0; it<5; it++)
+    for (int it = 0; it < 5; it++)
         cout << horizontalLine;
-    cout<<lowerRightCorner << endl;
+    cout << lowerRightCorner << endl;
 
     //************************************************************************************************************//
-    //زمان بازی 
-    clock_t start=clock();
-    //playing 
+    // زمان بازی
+    clock_t start = clock();
+    // playing
     vector<int> answer;
     answer.push_back(tab[0][0]);
-    bool finish=false;
+    bool finish = false;
     char move;
-    int i1=0, j1=0;
+    int i1 = 0, j1 = 0;
     bool Bool[x1][y1];
     for (int it = 0; it < x1; it++)
     {
@@ -462,7 +501,8 @@ void Playground()
          << "\nthe sum of all the elements you've stepped on equals the last (lower right) element of \nthe table."
          << " Also, the length of the path you take must equal " << p << "."
          << "\nYour moves should be either one of these: r for right, l for left, u for up, d for down. \n";
-    do {
+    do
+    {
         cin >> move;
         switch (move)
         {
@@ -473,7 +513,7 @@ void Playground()
                 if (j1 != y1 - 1)
                 {
                     j1++;
-                    Bool [i1][j1]=true;
+                    Bool[i1][j1] = true;
                     answer.push_back(tab[i1][j1]);
                     system("cls");
                     // Updated map
@@ -544,18 +584,23 @@ void Playground()
                     for (int it = 0; it < 5; it++)
                         cout << horizontalLine;
                     cout << lowerRightCorner << endl;
-                    
 
                     //*******//
                     if (j1 == y1 - 1 && i1 == x1 - 1)
                         finish = true;
-                    else { cout <<"Choose r for right, l for left, u for up, d for down. \n" << "Enter your next move: \n"; }
+                    else
+                    {
+                        cout << "Choose r for right, l for left, u for up, d for down. \n"
+                             << "Enter your next move: \n";
+                    }
                 }
-                else {
+                else
+                {
                     cout << "Can't go further right, sorry. Please choose another move.\n";
                 }
             }
-            else if (tab[i1][j1 + 1] == 0){
+            else if (tab[i1][j1 + 1] == 0)
+            {
                 cout << "Sorry! You've encountered a block. Try another move.\n";
             }
             break;
@@ -564,10 +609,10 @@ void Playground()
         {
             if (j1 != 0)
             {
-                if (tab[i1][j1-1] != 0)
+                if (tab[i1][j1 - 1] != 0)
                 {
                     j1--;
-                    Bool [i1][j1]=true;
+                    Bool[i1][j1] = true;
                     answer.push_back(tab[i1][j1]);
                     system("cls");
                     // cout << "going left.\n";
@@ -639,19 +684,21 @@ void Playground()
                     for (int it = 0; it < 5; it++)
                         cout << horizontalLine;
                     cout << lowerRightCorner << endl;
-                    cout <<"Choose r for right, l for left, u for up, d for down. \n" << "Enter your next move: \n";
+                    cout << "Choose r for right, l for left, u for up, d for down. \n"
+                         << "Enter your next move: \n";
 
                     //*******//
                 }
-                else if (tab[i1][j1 - 1] == 0){
-                cout << "Sorry! You've encountered a block. Try another move.\n";
+                else if (tab[i1][j1 - 1] == 0)
+                {
+                    cout << "Sorry! You've encountered a block. Try another move.\n";
                 }
-               
             }
-            else {
-                    cout << "Can't go further left, sorry. Please choose another move.\n";
+            else
+            {
+                cout << "Can't go further left, sorry. Please choose another move.\n";
             }
-            
+
             break;
         }
         case 'u':
@@ -661,7 +708,7 @@ void Playground()
                 if (tab[i1 - 1][j1] != 0)
                 {
                     i1--;
-                    Bool [i1][j1]=true;
+                    Bool[i1][j1] = true;
                     answer.push_back(tab[i1][j1]);
                     system("cls");
                     // Updated map
@@ -731,18 +778,21 @@ void Playground()
                     for (int it = 0; it < 5; it++)
                         cout << horizontalLine;
                     cout << lowerRightCorner << endl;
-                    cout <<"Choose r for right, l for left, u for up, d for down. \n" << "Enter your next move: \n";
+                    cout << "Choose r for right, l for left, u for up, d for down. \n"
+                         << "Enter your next move: \n";
 
                     //*******//
                 }
-                else if (tab[i1-1][j1] == 0){
-                cout << "Sorry! You've encountered a block. Try another move.\n";
-                }  
+                else if (tab[i1 - 1][j1] == 0)
+                {
+                    cout << "Sorry! You've encountered a block. Try another move.\n";
+                }
             }
-            else {
-                    cout << "Can't go further up, sorry. Please choose another move.\n";
+            else
+            {
+                cout << "Can't go further up, sorry. Please choose another move.\n";
             }
-            
+
             break;
         }
         case 'd':
@@ -752,7 +802,7 @@ void Playground()
                 if (tab[i1 + 1][j1] != 0)
                 {
                     i1++;
-                    Bool [i1][j1]=true;
+                    Bool[i1][j1] = true;
                     answer.push_back(tab[i1][j1]);
                     system("cls");
                     // Updated map
@@ -828,50 +878,57 @@ void Playground()
 
                     if (i1 == x1 - 1 && j1 == y1 - 1)
                         finish = true;
-                    else { cout <<"Choose r for right, l for left, u for up, d for down. \n" << "Enter your next move: \n"; }
+                    else
+                    {
+                        cout << "Choose r for right, l for left, u for up, d for down. \n"
+                             << "Enter your next move: \n";
+                    }
                 }
-                else if (tab[i1+1][j1] == 0){
-                cout << "Sorry! You've encountered a block. Try another move.\n";
-                }                
+                else if (tab[i1 + 1][j1] == 0)
+                {
+                    cout << "Sorry! You've encountered a block. Try another move.\n";
+                }
             }
-            else {
-                    cout << "Can't go further down, sorry. Please choose another move.\n";
+            else
+            {
+                cout << "Can't go further down, sorry. Please choose another move.\n";
             }
-            
+
             break;
         }
 
-            default:{
+        default:
+        {
             cout << "Please enter r, l, u or d \n";
             break;
-            }
+        }
         }
     } while (!finish);
-    //Duration
-    clock_t end=clock(); 
-    double duration=(double)(end-start)/CLOCKS_PER_SEC; 
+    // Duration
+    clock_t end = clock();
+    double duration = (double)(end - start) / CLOCKS_PER_SEC;
     ofstream outputFile1("history.txt", ios::app);
     if (outputFile1.is_open())
-    { 
-      outputFile1 << duration << endl;
-      outputFile1.close();
-    }
-    //بررسی جواب
-
-    //تاریخ و ذخیره در فایل
-    time_t now=time(0);
-    tm *ltm=localtime(&now);
-    int year=1900+ltm->tm_year;
-    int month=1+ltm->tm_mon;
-    int day=ltm->tm_mday;
-    ofstream outputFile2("history.txt", ios::app); 
-    if (outputFile2.is_open()) 
     {
-      outputFile2 << year << "/" << month << "/" << day << endl;
-      outputFile2.close();
+        outputFile1 << duration << endl;
+        outputFile1.close();
+    }
+    // بررسی جواب
+
+    // تاریخ و ذخیره در فایل
+    time_t now = time(0);
+    tm *ltm = localtime(&now);
+    int year = 1900 + ltm->tm_year;
+    int month = 1 + ltm->tm_mon;
+    int day = ltm->tm_mday;
+    ofstream outputFile2("history.txt", ios::app);
+    if (outputFile2.is_open())
+    {
+        outputFile2 << year << "/" << month << "/" << day << endl;
+        outputFile2.close();
     }
 
-    //بررسی جواب
+    // بررسی جواب
     ofstream outF("history.txt", ios::app);
 
     int size = answer.size();
@@ -907,11 +964,14 @@ void Playground()
 void SolveAMaze()
 {
     int cho;
-    int**tab;
-    
+    int **tab;
+
     ifstream file("maps.txt");
     vector<string> maps;
-    string map; unsigned choice; string filename;string line;
+    string map;
+    unsigned choice;
+    string filename;
+    string line;
     int element;
     vector<int> vec;
     int x1, y1;
@@ -923,44 +983,17 @@ void SolveAMaze()
              << "2. Import a custum map" << endl;
 
         cin >> cho;
-        switch (cho){
-        case 1:{//انتخاب نقشه مد نظر در فایل نقشه
-        int z=1;
-        cout << "Maps list:" << endl;
-        while (file >> map){
-            cout << z << ". " << map << endl;
-            maps.push_back(map);
-            file >> x1 >> y1;
-            tab=new int*[x1];
-
-            for (int i=0; i<x1; i ++ ){
-                tab[i]=new int [y1];
-                for (int j=0; j<y1; j++)
-                    file >> tab[i][j];
-            }
-            z++;
-        }
-
-        
-        cout << "Please enter the number of your desired map: ";
-        cin >> choice;
-        if (choice>0 && choice<=maps.size())
+        switch (cho)
         {
-            cout << maps[choice-1] << ": " << endl;
-            ofstream writeNameInFile("history.txt");
-            if (writeNameInFile.is_open()){
-                writeNameInFile << "Map's name: " << maps[choice-1] << endl;
-                writeNameInFile.close();
-            }
-        }
-        else 
-        {
-            cout << "The entered number is not valid" << endl;
-        }
-        while (file >> map){
-            file >> x1 >> y1;
-            if (map == maps[choice - 1])
+        case 1:
+        { // انتخاب نقشه مد نظر در فایل نقشه
+            int z = 1;
+            cout << "Maps list:" << endl;
+            while (file >> map)
             {
+                cout << z << ". " << map << endl;
+                maps.push_back(map);
+                file >> x1 >> y1;
                 tab = new int *[x1];
 
                 for (int i = 0; i < x1; i++)
@@ -969,108 +1002,156 @@ void SolveAMaze()
                     for (int j = 0; j < y1; j++)
                         file >> tab[i][j];
                 }
+                z++;
             }
-            else {
-            int temp[x1][y1];
-            for (int i=0; i<x1; i ++ ){
-                for (int j=0; j<y1; j++){
-                    file >> temp[i][j];
-                }
-            }
-            }
-            z++;
-        }
-        break;
-        }
 
-        case 2:{
-        cout << "Enter the name of the file: ";
-        cin >> filename;
-        if (file1.is_open()) 
-        {
-            //فرض بر اینکه در فایل مورد نظر،اول اسم نقشه، بعد تعداد سطرها 
-            // بعد تعداد ستون ها و بعد به ترتیباعضای آرایه ذخیره شده اند
-            while (getline(file1, line))
+            cout << "Please enter the number of your desired map: ";
+            cin >> choice;
+            if (choice > 0 && choice <= maps.size())
             {
-            cout<<line << ": " <<endl;//the name of the map
-            file1 >> x1 >> y1;//getting the size of the table from the file.
-                while (file>>element)//getting the elements of the array(table) 
+                cout << maps[choice - 1] << ": " << endl;
+                ofstream writeNameInFile("history.txt");
+                if (writeNameInFile.is_open())
                 {
-                    vec.push_back(element);
+                    writeNameInFile << "Map's name: " << maps[choice - 1] << endl;
+                    writeNameInFile.close();
                 }
             }
-            
-            int b=0;
-            for (int i=0; i<x1; i++){//making the 2d array, tab
-                for (int j=0; j<y1; j++){
-                    tab[i][j]=vec[b];
-                    b++;
-                }
-            }
-                file1.close();
-            } 
-            else 
+            else
             {
-                cout<<"Unable to open file"<<endl;
+                cout << "The entered number is not valid" << endl;
+            }
+            while (file >> map)
+            {
+                file >> x1 >> y1;
+                if (map == maps[choice - 1])
+                {
+                    tab = new int *[x1];
+
+                    for (int i = 0; i < x1; i++)
+                    {
+                        tab[i] = new int[y1];
+                        for (int j = 0; j < y1; j++)
+                            file >> tab[i][j];
+                    }
+                }
+                else
+                {
+                    int temp[x1][y1];
+                    for (int i = 0; i < x1; i++)
+                    {
+                        for (int j = 0; j < y1; j++)
+                        {
+                            file >> temp[i][j];
+                        }
+                    }
+                }
+                z++;
             }
             break;
         }
 
-        default:{
-        cout << "No such option! Please enter either 1 or 2.";
-        system("cls");
-        break;
+        case 2:
+        {
+            cout << "Enter the name of the file: ";
+            cin >> filename;
+            if (file1.is_open())
+            {
+                // فرض بر اینکه در فایل مورد نظر،اول اسم نقشه، بعد تعداد سطرها
+                //  بعد تعداد ستون ها و بعد به ترتیباعضای آرایه ذخیره شده اند
+                while (getline(file1, line))
+                {
+                    cout << line << ": " << endl; // the name of the map
+                    file1 >> x1 >> y1;            // getting the size of the table from the file.
+                    while (file >> element)       // getting the elements of the array(table)
+                    {
+                        vec.push_back(element);
+                    }
+                }
+
+                int b = 0;
+                for (int i = 0; i < x1; i++)
+                { // making the 2d array, tab
+                    for (int j = 0; j < y1; j++)
+                    {
+                        tab[i][j] = vec[b];
+                        b++;
+                    }
+                }
+                file1.close();
+            }
+            else
+            {
+                cout << "Unable to open file" << endl;
+            }
+            break;
         }
-    }
+
+        default:
+        {
+            cout << "No such option! Please enter either 1 or 2.";
+            system("cls");
+            break;
+        }
+        }
     } while (cho != 1 && cho != 2);
     //********************************************************************************************//
-    //رسم جدول
-    int i=0, j=0;
-    char upperLeftCorner=218, horizontalLine=196, upperRightCorner=191, verticalLine=179, middle=197, lowerRightCorner=217, middleLeftCorner=195, middleRightCorner=180, lowerLeftCorner=192, upper=194, lower=193;
-    //خط اول جدول
+    // رسم جدول
+    int i = 0, j = 0;
+    char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
+    // خط اول جدول
     cout << upperLeftCorner;
-    for (int it=0; it<y1-1; it++){
-        for (int ix=0; ix<5; ix++)
+    for (int it = 0; it < y1 - 1; it++)
+    {
+        for (int ix = 0; ix < 5; ix++)
             cout << horizontalLine;
         cout << upper;
     }
-    for (int it=0; it<5; it++)
+    for (int it = 0; it < 5; it++)
         cout << horizontalLine;
     cout << upperRightCorner << endl;
-    //n خط وسط جدول
-    
-    for (int i=0; i<x1; i++){
+    // n خط وسط جدول
+
+    for (int i = 0; i < x1; i++)
+    {
         cout << verticalLine;
-        for (int j=0; j<y1; j++){
-            if (tab[i][j] >=0)
+        for (int j = 0; j < y1; j++)
+        {
+            if (tab[i][j] >= 0)
                 cout << "  " << tab[i][j] << "  " << verticalLine;
-            else {cout << " " << tab[i][j] << "  " << verticalLine;}
+            else
+            {
+                cout << " " << tab[i][j] << "  " << verticalLine;
+            }
         }
         cout << endl;
-        if (i!=x1-1){
+        if (i != x1 - 1)
+        {
             cout << middleLeftCorner;
-            for (int j=0; j<y1-1; j++){
-             for (int it=0; it<5; it++)
+            for (int j = 0; j < y1 - 1; j++)
+            {
+                for (int it = 0; it < 5; it++)
                     cout << horizontalLine;
                 cout << middle;
             }
-            for (int it=0; it<5; it++)
+            for (int it = 0; it < 5; it++)
                 cout << horizontalLine;
             cout << middleRightCorner << endl;
         }
     }
-    //خط آخر جدول
-    cout <<lowerLeftCorner;
-    for (int ix=0; ix<y1-1; ix++){
-        for (int it=0; it<5; it++)
+    // خط آخر جدول
+    cout << lowerLeftCorner;
+    for (int ix = 0; ix < y1 - 1; ix++)
+    {
+        for (int it = 0; it < 5; it++)
             cout << horizontalLine;
-        cout << lower;       
+        cout << lower;
     }
-    for (int it=0; it<5; it++)
+    for (int it = 0; it < 5; it++)
         cout << horizontalLine;
     cout << lowerRightCorner << endl;
-    
-    //مشخص کردن پاسخ درست
+
+    // مشخص کردن پاسخ درست
     bool Bool[x1][y1];
     for (int it = 0; it < x1; it++)
     {
@@ -1161,7 +1242,27 @@ void SolveAMaze()
 //
 void History()
 {
-    cout << "still needs debugging.\n";
-
+    ifstream readFile("history.txt");
+    int index = 0;
+    string mapName[10], UserName[10], duration1[10], date1[10], result1[10];
+    if (readFile.is_open())
+    {
+        while (index != 10)
+        {
+            readFile >> mapName[index] >> UserName[index] >> duration1[index] >> date1[index] >> result1[index];
+            index++;
+        }
+        cout << "Information of the last 10 games played:\n";
+        for (int it = 0; it < 10; it++)
+        {
+            cout << "Game " << it + 1 << ":\n";
+            cout << "Map's name: " << mapName[it] << endl;
+            cout << "Username: " << UserName[it] << endl;
+            cout << "Duration: " << duration1[it] << " seconds" << endl;
+            cout << "Date: " << date1[it] << endl;
+            cout << "Result: " << result1[it] << endl;
+        }
+        readFile.close();
+    }
 }
 //
