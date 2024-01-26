@@ -42,6 +42,26 @@ int main ()
     // cout << sum <<endl;
     //مشخص کردن m
     table[x-1][y-1]=sum;
+
+    //تعیین بقیه خانه های جدول
+    for (i=0; i<x-1; i++){
+        for (j=1; j<y; j++){
+            // for (int o=0; o<numberOfBlocks; o++){
+                // if (i==X1[o] && j==Y1[o]){
+                //     table[i][j]=0;
+                //     break;
+                // }
+                // else {
+                    table[i][j]=rand()%(au-al)+al;
+                    while (table[i][j]==0){
+                        table[i][j]=rand()%6-3;
+                    }
+                    // break;
+            //     }
+            // }
+        }
+    }
+
     //تعیین بلوک های صفر
     int numberOfBlocks=rand()%(bu-bl)+bl;
     int X1[numberOfBlocks], Y1[numberOfBlocks];
@@ -59,25 +79,8 @@ int main ()
         }
         table[X1[o]][Y1[o]]=0;
     }
-     //تعیین بقیه خانه های جدول
-    for (i=0; i<x-1; i++){
-        for (j=1; j<y; j++){
-            for (int o=0; o<numberOfBlocks; o++){
-                if (i==X1[o] && j==Y1[o]){
-                    table[i][j]=0;
-                    break;
-                }
-                else {
-                    table[i][j]=rand()%(au-al)+al;
-                    while (table[i][j]==0){
-                        table[i][j]=rand()%6-3;
-                    }
-                    break;
-                }
-            }
-        }
-    }
     
+
     //رسم جدول
 
         char upperLeftCorner=218, horizontalLine=196, upperRightCorner=191, verticalLine=179, middle=197, lowerRightCorner=217, middleLeftCorner=195, middleRightCorner=180, lowerLeftCorner=192, upper=194, lower=193;
