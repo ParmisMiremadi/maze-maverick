@@ -1,0 +1,47 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+using namespace std;
+
+int main ()
+{
+    ifstream readF("history.txt");
+    string mapName, username, duration, date, result;
+    string UserName;
+    int totalGames = 0, totalWins = 0; // Initialize totalWins to 0
+    double totalTime = 0;
+    cout << "Enter your username to see the related information:\n";
+    cin >> UserName;
+    if (readF.is_open())
+    {
+        while (readF >> mapName)
+        {
+            readF >> username >> duration >> date >> result;
+            if (username == UserName)
+            {
+                totalGames++;
+                totalTime += stod(duration);
+                if (result == "Win")
+                {
+                    totalWins++;
+                }
+            }
+        }
+        readF.close();
+        if (totalGames != 0) // Check if any games were played
+        {
+            cout << "Total games played: " << totalGames << endl;
+            cout << "Total wins: " << totalWins << endl;
+            cout << "Total time played: " << totalTime << endl;
+        }
+        else
+        {
+            cout << "No games found for user " << UserName << endl;
+        }
+    }
+    else
+    {
+        cout << "file didn't open.\n";
+    }
+}
