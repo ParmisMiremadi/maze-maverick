@@ -53,7 +53,7 @@ void History();
 int main()
 {
 
-    int choice1;
+    char choice1;
     do
     {
         cout << "1. Create a new map" << endl;
@@ -64,27 +64,27 @@ int main()
         cin >> choice1;
         switch (choice1)
         {
-        case 1:
+        case '1':
         {
             CreateANewMap();
             break;
         }
-        case 2:
+        case '2':
         {
             Playground();
             break;
         }
-        case 3:
+        case '3':
         {
             SolveAMaze();
             break;
         }
-        case 4:
+        case '4':
         {
             History();
             break;
         }
-        case 5:
+        case '5':
         {
             cout << "Exiting program.";
             exit(0);
@@ -93,7 +93,7 @@ int main()
         {
             system("cls");
             cout << "Please enter one of the following numbers: " << endl;
-            break;
+            // break;
         }
         }
     } while (true);
@@ -236,7 +236,7 @@ void CreateANewMap()
     }
     for (int it = 0; it < 5; it++)
         cout << horizontalLine;
-    cout << lowerRightCorner;
+    cout << lowerRightCorner << endl;
 
     // saving table in file "maps.txt"
 
@@ -259,6 +259,7 @@ void Playground()
 {
     int cho;
     int **tab;
+    int **tempTab;
 
     ifstream file("maps.txt");
     vector<string> maps;
@@ -289,14 +290,14 @@ void Playground()
                 {
                     cout << z << ". " << map << endl;
                     maps.push_back(map);
-                    file >> x1 >> y1;
+                    file >> xtemp >> ytemp;
 
-                    tab = new int *[x1];
-                    for (int i = 0; i < x1; i++)
+                    tempTab = new int *[xtemp];
+                    for (int i = 0; i < xtemp; i++)
                     {
-                        tab[i] = new int[y1];
-                        for (int j = 0; j < y1; j++)
-                            file >> tab[i][j];
+                        tempTab[i] = new int[ytemp];
+                        for (int j = 0; j < ytemp; j++)
+                            file >> tempTab[i][j];
                     }
                     z++;
                 }
@@ -341,9 +342,9 @@ void Playground()
                         {
                             file >> xtemp >> ytemp;
                             int b;
-                            for (int i = 0; i < x1; i++)
+                            for (int i = 0; i < xtemp; i++)
                             {
-                                for (int j = 0; j < y1; j++)
+                                for (int j = 0; j < ytemp; j++)
                                 {
                                     file >> b;
                                 }
@@ -972,7 +973,7 @@ void Playground()
 //
 void SolveAMaze()
 {
-    int cho;
+    char cho;
     int **tab;
 
     ifstream file("maps.txt");
@@ -987,14 +988,15 @@ void SolveAMaze()
     ifstream file1(filename);
     do
     {
-        cout << "Enter one of the following options:" << endl;
-        cout << "1. Choose from existing maps" << endl
-             << "2. Import a custum map" << endl;
+        cout << "Enter one of the following options:" << endl
+             << "1. Choose from existing maps" << endl
+             << "2. Import a custum map" << endl
+             << "3. Exit program" << endl;
 
         cin >> cho;
         switch (cho)
         {
-        case 1:
+        case '1':
         { // انتخاب نقشه مد نظر در فایل نقشه
             int z = 1;
             cout << "Maps list:" << endl;
@@ -1060,7 +1062,7 @@ void SolveAMaze()
             break;
         }
 
-        case 2:
+        case '2':
         {
             cout << "Enter the name of the file: ";
             cin >> filename;
@@ -1092,7 +1094,16 @@ void SolveAMaze()
             else
             {
                 cout << "Unable to open file" << endl;
+                cout << "Exiting program.\n";
+                exit(1);
             }
+            break;
+        }
+
+        case '3':
+        {
+            cout << "Exiting program.\n";
+            exit(0);
             break;
         }
 
@@ -1103,7 +1114,7 @@ void SolveAMaze()
             break;
         }
         }
-    } while (cho != 1 && cho != 2);
+    } while (cho != '1' && cho != '2' && cho != '3');
     //********************************************************************************************//
     // رسم جدول
     int i = 0, j = 0;
