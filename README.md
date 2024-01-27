@@ -120,7 +120,6 @@ void CreateANewMap()
     string Name;
     cin >> Name;
 
-    int p = x + y - 2;
     int al = -3, au = 3, bl = 2, bu = 5;
     int j = 0, i = 0, sum = 0;
     // مشخص کردن m
