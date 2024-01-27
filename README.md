@@ -49,6 +49,8 @@ void SolveAMaze();
 //
 void History();
 //
+void UserInfo();
+//
 
 int main()
 {
@@ -60,7 +62,8 @@ int main()
         cout << "2. Playground" << endl;
         cout << "3. Solve a maze" << endl;
         cout << "4. History" << endl;
-        cout << "5. Exit" << endl;
+        cout << "5. User info" << endl;
+        cout << "6. Exit" << endl;
         cin >> choice1;
         switch (choice1)
         {
@@ -85,6 +88,11 @@ int main()
             break;
         }
         case '5':
+        {
+            UserInfo();
+            break;
+        }
+        case '6':
         {
             cout << "Exiting program.";
             exit(0);
@@ -1286,3 +1294,44 @@ void History()
     }
 }
 //
+void UserInfo()
+{
+    ifstream readF("history.txt");
+    string mapName, username, duration, date, result;
+    string UserName;
+    int totalGames = 0, totalWins = 0; // Initialize totalWins to 0
+    double totalTime = 0;
+    cout << "Enter your username to see the related information:\n";
+    cin >> UserName;
+    if (readF.is_open())
+    {
+        while (readF >> mapName)
+        {
+            readF >> username >> duration >> date >> result;
+            if (username == UserName)
+            {
+                totalGames++;
+                totalTime += stod(duration);
+                if (result == "Win")
+                {
+                    totalWins++;
+                }
+            }
+        }
+        readF.close();
+        if (totalGames != 0) // Check if any games were played
+        {
+            cout << "Total games played: " << totalGames << endl;
+            cout << "Total wins: " << totalWins << endl;
+            cout << "Total time played: " << totalTime << endl;
+        }
+        else
+        {
+            cout << "No games found for user " << UserName << endl;
+        }
+    }
+    else
+    {
+        cout << "file didn't open.\n";
+    }
+}
