@@ -368,8 +368,9 @@ void Playground()
                     }
                     file.close();
                 }
-                break;
+                
             }
+            break;
         }
 
         case 2:
@@ -429,7 +430,7 @@ void Playground()
         outputFile.close();
     }
     // رسم جدول
-    int i = 0, j = 0;
+    // int i = 0, j = 0;
     char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
     // خط اول جدول
     cout << upperLeftCorner;
@@ -536,7 +537,7 @@ void Playground()
                     answer.push_back(tab[i1][j1]);
                     system("cls");
                     // Updated map
-                    int i = 0, j = 0;
+                    // int i = 0, j = 0;
                     char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
                     // خط اول جدول
                     cout << upperLeftCorner;
@@ -636,7 +637,7 @@ void Playground()
                     system("cls");
                     // cout << "going left.\n";
                     // Updated map
-                    int i = 0, j = 0;
+                    // int i = 0, j = 0;
                     char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
                     // خط اول جدول
                     cout << upperLeftCorner;
@@ -825,7 +826,7 @@ void Playground()
                     answer.push_back(tab[i1][j1]);
                     system("cls");
                     // Updated map
-                    int i = 0, j = 0;
+                    // int i = 0, j = 0;
                     char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
                     // خط اول جدول
                     cout << upperLeftCorner;
@@ -1132,7 +1133,7 @@ void SolveAMaze()
     } while (cho != '1' && cho != '2' && cho != '3');
     //********************************************************************************************//
     // رسم جدول
-    int i = 0, j = 0;
+    // int i = 0, j = 0;
     char upperLeftCorner = 218, horizontalLine = 196, upperRightCorner = 191, verticalLine = 179, middle = 197, lowerRightCorner = 217, middleLeftCorner = 195, middleRightCorner = 180, lowerLeftCorner = 192, upper = 194, lower = 193;
     // خط اول جدول
     cout << upperLeftCorner;
