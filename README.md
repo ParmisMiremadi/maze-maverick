@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <ctime>
 #include <conio.h>
+#include <algorithm>
 
 using namespace std;
 typedef enum
@@ -51,6 +52,7 @@ void History();
 //
 void UserInfo();
 //
+void Leaderboard();
 
 int main()
 {
@@ -63,7 +65,8 @@ int main()
         cout << "3. Solve a maze" << endl;
         cout << "4. History" << endl;
         cout << "5. User info" << endl;
-        cout << "6. Exit" << endl;
+        cout << "6. Leaderboard" << endl;
+        cout << "7. Exit" << endl;
         cin >> choice1;
         switch (choice1)
         {
@@ -93,6 +96,11 @@ int main()
             break;
         }
         case '6':
+        {
+            Leaderboard();
+            break;
+        }
+        case '7':
         {
             cout << "Exiting program.";
             exit(0);
@@ -1340,3 +1348,133 @@ void UserInfo()
         cout << "file didn't open.\n";
     }
 }
+//
+void Leaderboard()
+{
+    ifstream readF("history.txt");
+    string mapName, username, duration, date, result;
+    vector<string> vecNames;
+    vector<double> vecTime;
+    vector<int> vecWins;
+
+    if (readF.is_open())
+    {
+        while (readF >> mapName)
+        {
+            readF >> username >> duration >> date >> result;
+            unsigned index;
+            bool isNewUser = true;
+
+            for (index = 0; index < vecNames.size(); index++) // checking for repeated usernames
+            {
+                if (vecNames[index] == username)
+                {
+                    isNewUser = false;
+                    break;
+                }
+            }
+
+            if (isNewUser)
+            {
+                vecNames.push_back(username);
+                vecTime.push_back(stod(duration));
+                vecWins.push_back(result == "Win" ? 1 : 0);
+            }
+            else
+            {
+                vecTime[index] += stod(duration);
+                if (result == "Win")
+                {
+                    vecWins[index] += 1;
+                }
+            }
+        }
+
+        // Finding the index of the largest value of vecWins
+        auto it = max_element(vecWins.begin(), vecWins.end());
+        if (it != vecWins.end())
+        {
+            // Get the distance of iterator from the beginning of vector
+            int indexOfMax = distance(vecWins.begin(), it);
+
+            // If two different users had the same number of wins
+            for (unsigned i = 0; i < vecWins.size(); i++)
+            {
+                if (vecWins[i] == vecWins[indexOfMax])
+                {
+                    if (vecTime[i] < vecTime[indexOfMax]){
+                        indexOfMax = i;
+                    }
+                }
+            }
+
+            cout << "Leaderboard:\n";
+            cout << "Username of the player in 1st place: " << vecNames[indexOfMax] << endl;
+            cout << vecNames[indexOfMax] << "'s number of wins: " << vecWins[indexOfMax] << endl;
+            cout << "Total time played: " << vecTime[indexOfMax] << endl;
+
+            // Removing player in the 1st place from all vectors
+            vecNames.erase(vecNames.begin() + indexOfMax);
+            vecWins.erase(vecWins.begin() + indexOfMax);
+            vecTime.erase(vecTime.begin() + indexOfMax);
+        }
+
+        // Player in the 2nd place
+        it = max_element(vecWins.begin(), vecWins.end());
+        if (it != vecWins.end())
+        {
+            // Get the distance of iterator from the beginning of vector
+            int indexOfMax = distance(vecWins.begin(), it);
+
+            // If two different users had the same number of wins
+            for (unsigned i = 0; i < vecWins.size(); i++)
+            {
+                if (vecWins[i] == vecWins[indexOfMax])
+                {
+                    if (vecTime[i] < vecTime[indexOfMax]){
+                        indexOfMax = i;
+                    }
+                }
+            }
+
+            cout << "Username of the player in 2nd place: " << vecNames[indexOfMax] << endl;
+            cout << vecNames[indexOfMax] << "'s number of wins: " << vecWins[indexOfMax] << endl;
+            cout << "Total time played: " << vecTime[indexOfMax] << endl;
+
+            // Removing player in the 2nd place from all vectors
+            vecNames.erase(vecNames.begin() + indexOfMax);
+            vecWins.erase(vecWins.begin() + indexOfMax);
+            vecTime.erase(vecTime.begin() + indexOfMax);
+        }
+
+        // Player in the 3rd place
+        it = max_element(vecWins.begin(), vecWins.end());
+        if (it != vecWins.end())
+        {
+            // Get the distance of iterator from the beginning of vector
+            int indexOfMax = distance(vecWins.begin(), it);
+
+            // If two different users had the same number of wins
+            for (unsigned i = 0; i < vecWins.size(); i++)
+            {
+                if (vecWins[i] == vecWins[indexOfMax])
+                {
+                    if (vecTime[i] < vecTime[indexOfMax]){
+                        indexOfMax = i;
+                    }
+                }
+            }
+
+            cout << "Username of the player in 3rd place: " << vecNames[indexOfMax] << endl;
+            cout << vecNames[indexOfMax] << "'s number of wins: " << vecWins[indexOfMax] << endl;
+            cout << "Total time played: " << vecTime[indexOfMax] << endl;
+        }
+
+        readF.close();
+    }
+    else
+    {
+        cout << "File didn't open.\n";
+    }
+}
+//
