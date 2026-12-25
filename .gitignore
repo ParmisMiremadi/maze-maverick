@@ -1,0 +1,8 @@
+*.exe
+*.out
+*.o
+.DS_Store
+
+# Runtime generated files
+maps.txt
+history.txt
